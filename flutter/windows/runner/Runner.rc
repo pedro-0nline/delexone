@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "Tectop Tecnologia" "\0"
-            VALUE "FileDescription", "Tectop Remoto" "\0"
+            VALUE "FileDescription", "TopDesk" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "TectopRemoto" "\0"
+            VALUE "InternalName", "TopDesk" "\0"
             VALUE "LegalCopyright", "Copyright © 2026 Tectop Tecnologia. Todos os direitos reservados." "\0"
-            VALUE "OriginalFilename", "TectopRemoto.exe" "\0"
-            VALUE "ProductName", "TectopRemoto" "\0"
+            VALUE "OriginalFilename", "TopDesk.exe" "\0"
+            VALUE "ProductName", "TopDesk" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
