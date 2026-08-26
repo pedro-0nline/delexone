@@ -1,9 +1,10 @@
 name: Flutter Nightly Build
 
 on:
-  schedule:
-    # schedule build every night
-    - cron: "0 0 * * *"
+  # Agendamento noturno desativado neste fork: dispararia um build de 5 plataformas
+  # todo dia, que falha por falta dos secrets de assinatura da RustDesk.
+  # schedule:
+  #   - cron: "0 0 * * *"
   workflow_dispatch:
 
 jobs:
