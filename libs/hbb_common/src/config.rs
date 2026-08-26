@@ -95,7 +95,11 @@ lazy_static::lazy_static! {
     pub static ref DEFAULT_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref OVERWRITE_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
-    pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+    // Oculta o link "Powered by RustDesk" no painel inicial. Mesmo mecanismo do
+    // cliente customizado oficial, que preenche este mapa pelo blob assinado.
+    pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
+        (keys::OPTION_HIDE_POWERED_BY_ME.to_owned(), "Y".to_owned()),
+    ]));
 }
 
 #[cfg(target_os = "android")]
