@@ -402,8 +402,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
               if (!isOutgoingOnly)
                 Align(
                   alignment: Alignment.centerLeft,
+                  // Marca, nao traduzida: substitui o titulo generico translate("Your Desktop").
                   child: Text(
-                    translate("Your Desktop"),
+                    "Tectop Remoto",
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
