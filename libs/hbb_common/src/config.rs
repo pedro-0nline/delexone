@@ -67,13 +67,28 @@ lazy_static::lazy_static! {
     static ref STATUS: RwLock<Status> = RwLock::new(Status::load());
     static ref TRUSTED_DEVICES: RwLock<(Vec<TrustedDevice>, bool)> = Default::default();
     static ref ONLINE: Mutex<HashMap<String, i64>> = Default::default();
-    pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new("".to_owned());
+    // Inicializado com o servidor compilado em RENDEZVOUS_SERVERS. Sem isso,
+    // using_public_server() ignora a constante de compilacao e considera que o
+    // cliente esta no servidor publico da RustDesk. Um servidor definido pelo
+    // usuario em "custom-rendezvous-server" continua tendo prioridade sobre isto.
+    pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new(RENDEZVOUS_SERVERS[0].to_owned());
     pub static ref EXE_RENDEZVOUS_SERVER: RwLock<String> = Default::default();
     pub static ref APP_NAME: RwLock<String> = RwLock::new("TectopRemoto".to_owned());
     static ref KEY_PAIR: Mutex<Option<KeyPair>> = Default::default();
     static ref USER_DEFAULT_CONFIG: RwLock<(UserDefaultConfig, Instant)> = RwLock::new((UserDefaultConfig::load(), Instant::now()));
     pub static ref NEW_STORED_PEER_CONFIG: Mutex<HashSet<String>> = Default::default();
-    pub static ref DEFAULT_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+    // Pre-populado com o servidor e a chave compilados. E o mesmo mecanismo que o
+    // cliente customizado oficial usa (load_custom_client preenche este mapa a
+    // partir do blob assinado). Faz os campos aparecerem preenchidos em
+    // Configuracoes -> Rede e torna using_public_server() falso.
+    // Continua sendo um *default*: o que o usuario gravar tem prioridade.
+    pub static ref DEFAULT_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
+        (
+            keys::OPTION_CUSTOM_RENDEZVOUS_SERVER.to_owned(),
+            RENDEZVOUS_SERVERS[0].to_owned(),
+        ),
+        (keys::OPTION_KEY.to_owned(), RS_PUB_KEY.to_owned()),
+    ]));
     pub static ref OVERWRITE_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref DEFAULT_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref OVERWRITE_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
