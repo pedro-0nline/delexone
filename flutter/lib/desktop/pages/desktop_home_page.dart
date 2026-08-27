@@ -401,7 +401,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             children: [
               if (!isOutgoingOnly)
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: Alignment.center,
                   // Marca, nao traduzida: substitui o titulo generico translate("Your Desktop").
                   child: Text(
                     "TopDesk",
