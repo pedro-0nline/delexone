@@ -699,3 +699,16 @@ extension WindowsTargetExt on int {
 }
 
 const kCheckSoftwareUpdateFinish = 'check_software_update_finish';
+
+// ---- Marca TopDesk: enderecos das telas Sobre e do instalador ----
+const String kTopDeskEmpresa = 'Tectop Tecnologia';
+const String kTopDeskSite = 'https://tectop.com.br';
+const String kTopDeskSiteRotulo = 'tectop.com.br';
+// Texto oficial da licenca. Fica no gnu.org de proposito: o repositorio do
+// fork e privado, entao um link para o LICENCE dele seria link morto.
+const String kTopDeskLicenca = 'https://www.gnu.org/licenses/agpl-3.0.html';
+// Vazio = o link some da tela. Preencha quando a pagina existir.
+const String kTopDeskPrivacidade = '';
+// Vazio enquanto o repositorio for privado. Ao publicar, use
+// 'https://github.com/pedro-0nline/remoto'.
+const String kTopDeskFonte = '';

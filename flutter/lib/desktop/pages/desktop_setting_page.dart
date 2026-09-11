@@ -2446,24 +2446,42 @@ class _AboutState extends State<_About> {
                 SelectionArea(
                     child: Text('${translate('Fingerprint')}: $fingerprint')
                         .marginSymmetric(vertical: 4.0)),
+              if (kTopDeskPrivacidade.isNotEmpty)
+                InkWell(
+                    onTap: () {
+                      launchUrlString(kTopDeskPrivacidade);
+                    },
+                    child: Text(
+                      translate('Privacy Statement'),
+                      style: linkStyle,
+                    ).marginSymmetric(vertical: 4.0)),
               InkWell(
                   onTap: () {
-                    launchUrlString('https://rustdesk.com/privacy.html');
-                  },
-                  child: Text(
-                    translate('Privacy Statement'),
-                    style: linkStyle,
-                  ).marginSymmetric(vertical: 4.0)),
-              InkWell(
-                  onTap: () {
-                    launchUrlString('https://rustdesk.com');
+                    launchUrlString(kTopDeskSite);
                   },
                   child: Text(
                     translate('Website'),
                     style: linkStyle,
                   ).marginSymmetric(vertical: 4.0)),
+              InkWell(
+                  onTap: () {
+                    launchUrlString(kTopDeskLicenca);
+                  },
+                  child: Text(
+                    'Licença (AGPL-3.0)',
+                    style: linkStyle,
+                  ).marginSymmetric(vertical: 4.0)),
+              if (kTopDeskFonte.isNotEmpty)
+                InkWell(
+                    onTap: () {
+                      launchUrlString(kTopDeskFonte);
+                    },
+                    child: Text(
+                      'Código-fonte',
+                      style: linkStyle,
+                    ).marginSymmetric(vertical: 4.0)),
               Container(
-                decoration: const BoxDecoration(color: Color(0xFF2c8cff)),
+                decoration: const BoxDecoration(color: MyTheme.accent),
                 padding:
                     const EdgeInsets.symmetric(vertical: 24, horizontal: 8),
                 child: SelectionArea(
@@ -2473,16 +2491,26 @@ class _AboutState extends State<_About> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          // A AGPL-3.0 (secoes 0 e 5d) exige que a interface
+                          // mostre o copyright e a ausencia de garantia "exceto
+                          // na medida em que garantias sejam oferecidas". A
+                          // isencao e dos autores do codigo aberto; o suporte e
+                          // da Tectop, por isso vem primeiro. Nao trocar
+                          // "suporte" por "garantia" sem o contrato cobrir.
                           Text(
-                            'Copyright © ${DateTime.now().toString().substring(0, 4)} Purslane Tech Pte. Ltd.\n$license',
-                            style: const TextStyle(color: Colors.white),
+                            'TopDesk © ${DateTime.now().year} $kTopDeskEmpresa',
+                            style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white),
                           ),
                           Text(
-                            translate('Slogan_tip'),
-                            style: TextStyle(
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white),
-                          )
+                            'Suporte técnico prestado pela $kTopDeskEmpresa.\n'
+                            'Baseado no RustDesk © ${DateTime.now().year} Purslane Tech Pte. Ltd., '
+                            'código aberto sob a licença AGPL-3.0, que os autores '
+                            'disponibilizam sem garantia.'
+                            '${license.isNotEmpty ? '\n$license' : ''}',
+                            style: const TextStyle(color: Colors.white),
+                          ).marginOnly(top: 6),
                         ],
                       ),
                     ),
