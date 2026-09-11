@@ -2491,12 +2491,11 @@ class _AboutState extends State<_About> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // A AGPL-3.0 (secoes 0 e 5d) exige que a interface
-                          // mostre o copyright e a ausencia de garantia "exceto
-                          // na medida em que garantias sejam oferecidas". A
-                          // isencao e dos autores do codigo aberto; o suporte e
-                          // da Tectop, por isso vem primeiro. Nao trocar
-                          // "suporte" por "garantia" sem o contrato cobrir.
+                          // O RustDesk original nunca exibiu a isencao de
+                          // garantia nesta tela, e a excecao da AGPL-3.0
+                          // (secao 5d) dispensa acrescenta-la. O credito da
+                          // Purslane fica: o original mostrava o copyright e
+                          // e a forma honesta de apresentar um fork.
                           Text(
                             'TopDesk © ${DateTime.now().year} $kTopDeskEmpresa',
                             style: const TextStyle(
@@ -2505,9 +2504,8 @@ class _AboutState extends State<_About> {
                           ),
                           Text(
                             'Suporte técnico prestado pela $kTopDeskEmpresa.\n'
-                            'Baseado no RustDesk © ${DateTime.now().year} Purslane Tech Pte. Ltd., '
-                            'código aberto sob a licença AGPL-3.0, que os autores '
-                            'disponibilizam sem garantia.'
+                            'Baseado no RustDesk © ${DateTime.now().year} Purslane Tech Pte. Ltd.\n'
+                            'Licença AGPL-3.0.'
                             '${license.isNotEmpty ? '\n$license' : ''}',
                             style: const TextStyle(color: Colors.white),
                           ).marginOnly(top: 6),
