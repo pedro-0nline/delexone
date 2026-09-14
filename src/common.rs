@@ -952,6 +952,14 @@ pub fn check_software_update() {
 // Because the url is always `https://api.rustdesk.com/version/latest`.
 #[tokio::main(flavor = "current_thread")]
 pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
+    // TopDesk: cliente customizado nunca consulta a RustDesk. A consulta envia
+    // a impressao digital do dispositivo para api.rustdesk.com e alimenta o
+    // auto-update, que instalaria o RustDesk oficial por cima do TopDesk -
+    // perdendo servidor, marca e o vinculo com o painel. Atualizacao so via GPO.
+    if is_custom_client() {
+        *SOFTWARE_UPDATE_URL.lock().unwrap() = "".to_string();
+        return Ok(());
+    }
     let (request, url) =
         hbb_common::version_check_request(hbb_common::VER_TYPE_RUSTDESK_CLIENT.to_string());
     let proxy_conf = Config::get_socks();

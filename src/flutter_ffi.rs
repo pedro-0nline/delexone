@@ -2938,7 +2938,13 @@ pub fn main_set_common(_key: String, _value: String) {
         if _key == "download-new-version" {
             let download_url = _value.clone();
             let event_key = "download-new-version".to_owned();
-            let data = if let Some(download_file) = get_download_file_from_url(&download_url) {
+            // TopDesk: nunca baixar instalador de fora; atualizacao so via GPO.
+            let data = if crate::is_custom_client() {
+                HashMap::from([
+                    ("name", event_key),
+                    ("error", "Updates are disabled".to_string()),
+                ])
+            } else if let Some(download_file) = get_download_file_from_url(&download_url) {
                 std::fs::remove_file(&download_file).ok();
                 match crate::hbbs_http::downloader::download_file(
                     download_url,
@@ -2959,7 +2965,9 @@ pub fn main_set_common(_key: String, _value: String) {
                 serde_json::ser::to_string(&data).unwrap_or("".to_owned()),
             );
         } else if _key == "update-me" {
-            if let Some(new_version_file) = get_download_file_from_url(&_value) {
+            if crate::is_custom_client() {
+                log::warn!("update-me ignorado: o TopDesk so atualiza via GPO");
+            } else if let Some(new_version_file) = get_download_file_from_url(&_value) {
                 log::debug!(
                     "New version file is downloaded, update begin, {:?}",
                     new_version_file.to_str()
