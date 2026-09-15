@@ -23,17 +23,6 @@ repositório, pelos workflows em [.github/workflows](.github/workflows):
 `build-windows-custom.yml` (MSI e EXE), `build-macos-custom.yml` e
 `build-android-custom.yml`.
 
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://about.signpath.io/),
-certificate by [SignPath Foundation](https://signpath.org/).
-
-- Committers and reviewers: [@pedro-0nline](https://github.com/pedro-0nline)
-- Approvers: [@pedro-0nline](https://github.com/pedro-0nline)
-
-Only builds produced by the GitHub Actions workflows of this repository are
-signed, and each release is approved manually before signing.
-
 ## Privacy policy
 
 See [PRIVACIDADE.md](PRIVACIDADE.md) (in Portuguese, with an English summary).
