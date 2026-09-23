@@ -15,6 +15,9 @@ on:
     branches: [main]
     paths-ignore:
       - "**/*.md"
+      # Mexer nos workflows de macOS e Android nao reconstroi o Windows.
+      - ".github/workflows/build-macos-custom.yml"
+      - ".github/workflows/build-android-custom.yml"
 
 env:
   # ---- marca ------------------------------------------------------------
