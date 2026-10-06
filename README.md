@@ -11,7 +11,10 @@ O que muda em relação ao RustDesk:
 - marca, nome e cores da Tectop;
 - não consulta nem instala atualizações do RustDesk — as atualizações são
   distribuídas pela própria Tectop;
-- sem o driver de impressora remota do RustDesk, que é de código fechado.
+- sem o driver de impressora remota do RustDesk, que é de código fechado;
+- a sessão autorizada sobrevive à troca de usuário do Windows: por até 3
+  minutos, a mesma origem reconecta sem pedir novo aceite
+  ([src/server/session_resume.rs](src/server/session_resume.rs)).
 
 O README original do RustDesk está em
 [docs/README-RUSTDESK.md](docs/README-RUSTDESK.md).

@@ -68,6 +68,8 @@ pub mod input_service {
 
 mod connection;
 mod login_failure_check;
+// TopDesk: marca de autorizacao que sobrevive ao reinicio do processo.
+mod session_resume;
 pub mod display_service;
 #[cfg(windows)]
 pub mod portable_service;

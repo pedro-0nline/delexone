@@ -1655,6 +1655,15 @@ impl Connection {
             return false;
         }
         self.authorized = true;
+        // TopDesk: registra a autorizacao fora do processo. Na troca de usuario o
+        // servico mata este processo e a tabela SESSIONS vai junto; a marca em
+        // disco e o que permite esta mesma origem voltar sem novo aceite.
+        super::session_resume::remember(
+            &self.lr.my_id,
+            &self.lr.my_name,
+            self.lr.session_id,
+            &self.ip,
+        );
         let (conn_type, auth_conn_type) = if self.file_transfer.is_some() {
             (1, AuthConnType::FileTransfer)
         } else if self.port_forward_socket.is_some() {
@@ -2339,6 +2348,34 @@ impl Connection {
         false
     }
 
+    // TopDesk: esta origem e uma autorizacao que foi interrompida pelo reinicio
+    // do processo (troca de usuario no Windows)? Nesse caso ela volta sem novo
+    // aceite - nao ha ninguem na tela de login para aceitar. Devolve None quando
+    // nao e o caso, e o `keep_alive` do login quando retomou.
+    //
+    // O segundo fator continua valendo: quem exige o 2FA e o
+    // `send_logon_response_and_keep_alive`, chamado aqui como em qualquer login.
+    async fn try_resume_session(&mut self, lr: &LoginRequest, err_msg: &str) -> Option<bool> {
+        if !err_msg.is_empty() {
+            return None;
+        }
+        if !super::session_resume::can_resume(&lr.my_id, &lr.my_name, lr.session_id, &self.ip) {
+            return None;
+        }
+        log::info!(
+            "resuming authorized session after server restart, peer: {}, ip: {}",
+            lr.my_id,
+            self.ip
+        );
+        #[cfg(target_os = "linux")]
+        self.linux_headless_handle.wait_desktop_cm_ready().await;
+        if !self.send_logon_response_and_keep_alive().await {
+            return Some(false);
+        }
+        self.try_start_cm(lr.my_id.clone(), lr.my_name.clone(), self.authorized);
+        Some(true)
+    }
+
     fn is_recent_session(&mut self, tfa: bool) -> bool {
         SESSIONS
             .lock()
@@ -2676,6 +2713,11 @@ impl Connection {
             if (password::approve_mode() == ApproveMode::Click && !allow_logon_screen_password)
                 || password::approve_mode() == ApproveMode::Both && !password::has_valid_password()
             {
+                // TopDesk: antes de pedir aceite a um humano, ve se e a mesma
+                // sessao voltando depois do reinicio do processo.
+                if let Some(keep_alive) = self.try_resume_session(&lr, &err_msg).await {
+                    return keep_alive;
+                }
                 #[cfg(not(any(target_os = "android", target_os = "ios")))]
                 if should_use_terminal_os_login_scope(self.terminal, &lr.os_login.username) {
                     if let Some(keep_alive) = self.prepare_terminal_login_for_authorization().await
@@ -2704,6 +2746,11 @@ impl Connection {
                 }
             } else if lr.password.is_empty() {
                 if err_msg.is_empty() {
+                    // TopDesk: sem senha a apresentar - mas pode ser a sessao
+                    // autorizada voltando depois do reinicio do processo.
+                    if let Some(keep_alive) = self.try_resume_session(&lr, &err_msg).await {
+                        return keep_alive;
+                    }
                     #[cfg(not(any(target_os = "android", target_os = "ios")))]
                     if should_use_terminal_os_login_scope(self.terminal, &lr.os_login.username) {
                         if let Some(keep_alive) =
@@ -4785,6 +4832,31 @@ impl Connection {
             return;
         }
         self.closed = true;
+        // TopDesk: encerramento ordenado - visualizador fechou, gerenciador de
+        // conexoes fechou, painel derrubou - invalida a retomada. Quando o
+        // processo e morto na troca de usuario nada disto roda, e e justamente
+        // ai que a marca precisa sobreviver.
+        //
+        // So esquece se nenhuma outra conexao autorizada ainda usa esta sessao:
+        // fechar uma aba de arquivos nao pode derrubar a retomada do controle
+        // remoto que continua aberto.
+        {
+            let chave = self.session_key();
+            let meu_id = self.inner.id();
+            let outra = AUTHED_CONNS
+                .lock()
+                .unwrap()
+                .iter()
+                .any(|c| c.conn_id != meu_id && c.session_key == chave);
+            if !outra {
+                super::session_resume::forget(
+                    &self.lr.my_id,
+                    &self.lr.my_name,
+                    self.lr.session_id,
+                    &self.ip,
+                );
+            }
+        }
         // If voice A,B -> C, and A,B has voice call
         // B disconnects, C will reset the voice call input.
         //
