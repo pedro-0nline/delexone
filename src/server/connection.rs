@@ -2355,24 +2355,34 @@ impl Connection {
     //
     // O segundo fator continua valendo: quem exige o 2FA e o
     // `send_logon_response_and_keep_alive`, chamado aqui como em qualquer login.
-    async fn try_resume_session(&mut self, lr: &LoginRequest, err_msg: &str) -> Option<bool> {
+    // Recebe os campos soltos, e nao o LoginRequest: neste ponto o `lr` ja esta
+    // parcialmente movido pelo match em `lr.union`, entao emprestar o struct
+    // inteiro nao compila.
+    async fn try_resume_session(
+        &mut self,
+        peer_id: &str,
+        name: &str,
+        session_id: u64,
+        err_msg: &str,
+    ) -> Option<bool> {
         if !err_msg.is_empty() {
             return None;
         }
-        if !super::session_resume::can_resume(&lr.my_id, &lr.my_name, lr.session_id, &self.ip) {
+        if !super::session_resume::can_resume(peer_id, name, session_id, &self.ip) {
             return None;
         }
         log::info!(
             "resuming authorized session after server restart, peer: {}, ip: {}",
-            lr.my_id,
+            peer_id,
             self.ip
         );
+        let (peer_id, name) = (peer_id.to_owned(), name.to_owned());
         #[cfg(target_os = "linux")]
         self.linux_headless_handle.wait_desktop_cm_ready().await;
         if !self.send_logon_response_and_keep_alive().await {
             return Some(false);
         }
-        self.try_start_cm(lr.my_id.clone(), lr.my_name.clone(), self.authorized);
+        self.try_start_cm(peer_id, name, self.authorized);
         Some(true)
     }
 
@@ -2715,7 +2725,10 @@ impl Connection {
             {
                 // TopDesk: antes de pedir aceite a um humano, ve se e a mesma
                 // sessao voltando depois do reinicio do processo.
-                if let Some(keep_alive) = self.try_resume_session(&lr, &err_msg).await {
+                if let Some(keep_alive) = self
+                    .try_resume_session(&lr.my_id, &lr.my_name, lr.session_id, &err_msg)
+                    .await
+                {
                     return keep_alive;
                 }
                 #[cfg(not(any(target_os = "android", target_os = "ios")))]
@@ -2748,7 +2761,10 @@ impl Connection {
                 if err_msg.is_empty() {
                     // TopDesk: sem senha a apresentar - mas pode ser a sessao
                     // autorizada voltando depois do reinicio do processo.
-                    if let Some(keep_alive) = self.try_resume_session(&lr, &err_msg).await {
+                    if let Some(keep_alive) = self
+                        .try_resume_session(&lr.my_id, &lr.my_name, lr.session_id, &err_msg)
+                        .await
+                    {
                         return keep_alive;
                     }
                     #[cfg(not(any(target_os = "android", target_os = "ios")))]
