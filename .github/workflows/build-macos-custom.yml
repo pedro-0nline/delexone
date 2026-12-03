@@ -165,6 +165,20 @@ jobs:
             exit 1
           }
 
+      - name: Re-assinar o bundle (ad-hoc)
+        shell: bash
+        run: |
+          APP="./flutter/build/macos/Build/Products/Release/${APP_NAME}.app"
+          # build.py copia o binario `service` para dentro do bundle DEPOIS do
+          # `flutter build macos --release`, o que invalida o lacre ad-hoc que o
+          # Xcode gerou (CODE_SIGN_IDENTITY = "-"). Em Apple Silicon o macOS
+          # exige assinatura valida mesmo ad-hoc e mata o processo no launch
+          # (Killed: 9) quando o lacre nao confere, entao re-assinamos aqui.
+          codesign --force --sign - "${APP}/Contents/MacOS/service"
+          codesign --force --sign - \
+            --entitlements flutter/macos/Runner/Release.entitlements "${APP}"
+          codesign --verify --deep --strict --verbose=2 "${APP}"
+
       - name: Create unsigned dmg
         run: |
           CREATE_DMG="$(command -v create-dmg)"
