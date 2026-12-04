@@ -59,3 +59,10 @@ flutter/web/
 # === marca Tectop: assets versionados apesar das regras *png/*svg acima ===
 !flutter/assets/icon.png
 !flutter/assets/logo.png
+
+# === painel e marca: traz os arquivos do painel, mantem fora cache, banco e chave ===
+!logo/*.png
+!logo/*.ico
+painel/__pycache__/
+painel/*.db
+painel/supabase.json

@@ -1,0 +1,45 @@
+# Stack do Painel TopDesk - para colar no Portainer (Stacks > Add stack > Web editor)
+#
+# ANTES DE SUBIR: remova "21114:21114" do servico hbbs no stack rustdesk-server.
+# A porta esta mapeada la mas nada escuta nela (o hbbs open-source nao usa 21114,
+# ela e do Server Pro). Enquanto o mapeamento existir, este stack nao sobe por
+# conflito de porta.
+#
+# Os arquivos topdesk-painel.py e autorizacao.py precisam estar em
+# /opt/topdesk-painel/ no host. O banco fica no volume, nao na pasta.
+
+services:
+  painel:
+    image: python:3.12-alpine
+    container_name: topdesk-painel
+    restart: unless-stopped
+    command: python3 /app/topdesk-painel.py
+    environment:
+      # TROQUE por um token longo. Gere com: tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 32
+      PAINEL_TOKEN: "TROQUE-ESTE-TOKEN"
+      PAINEL_PORTA: "21114"
+      PAINEL_BIND: "0.0.0.0"
+      PAINEL_DB: "/dados/painel.db"
+      TZ: "America/Sao_Paulo"
+
+      # Com sessao remota aberta, o cliente trava a propria tela de
+      # configuracoes - inclusive para quem esta na frente da maquina.
+      # "Y" destrava, empurrado por heartbeat, sem reinstalar nada.
+      # Contrapartida: quem tiver uma sessao pode mexer nas configuracoes.
+      PAINEL_CONFIG_REMOTA: "Y"
+    volumes:
+      # A pasta inteira: o painel agora tem mais de um arquivo (autorizacao.py).
+      - /opt/topdesk-painel:/app:ro
+      - painel-dados:/dados
+    ports:
+      - "21114:21114"
+    healthcheck:
+      test: ["CMD", "python3", "-c",
+             "import urllib.request;urllib.request.urlopen('http://127.0.0.1:21114/health',timeout=3)"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  painel-dados:

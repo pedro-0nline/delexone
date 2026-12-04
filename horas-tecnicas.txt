@@ -1,0 +1,380 @@
+====================================================================
+TOPDESK - APONTAMENTO DE HORAS TECNICAS
+Tectop Tecnologia
+====================================================================
+
+Horarios preenchidos: confirmados por commit, data de arquivo ou log.
+Horarios em branco  : executado manualmente por voce, sem registro do
+                      meu lado. Preencha com suas horas.
+Fuso                : horario local. O painel grava em UTC.
+
+--------------------------------------------------------------------
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Levantar requisitos: nome, empresa, servidor e chave publica
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: 09:30 - 10:00
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Fork do RustDesk 1.4.9 em repositorio proprio
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: 09:36 - 10:06
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Converter a logo para os formatos de icone (ICO, mipmaps Android, macOS)
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: 09:36 - 10:06
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Aplicar identidade: nome do aplicativo e fabricante Tectop Tecnologia
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: 09:36 - 10:06
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Desativar os builds herdados do projeto original
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: 10:06 - 10:21
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Fixar servidor remoto.tectop.com.br e chave publica dentro do binario
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: 11:20 - 11:36
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Usar a marca no titulo do painel inicial
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: 11:36 - 11:44
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Ocultar o link "Powered by RustDesk"
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: 11:44 - 11:49
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Trocar o azul do tema pelo verde da marca
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: 11:44 - 11:49
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Renomear o programa para TopDesk
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: 14:00 - 14:32
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Internalizar o submodulo hbb_common, que a compilacao descartava
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: __:__ - __:__
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Corrigir a regra que descartava os icones no envio ao repositorio
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: __:__ - __:__
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Criar workflow de compilacao para Windows (MSI e EXE)
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: __:__ - __:__
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Compilar e baixar os instaladores
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: __:__ - __:__
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Testar instalacao silenciosa e elevada do MSI
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: __:__ - __:__
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Validar conexao contra o servidor proprio
+TEMPO DE REALIZAÇÃO:
+Dia: 26/08/2026 Time: __:__ - __:__
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Centralizar o titulo da marca no painel inicial
+TEMPO DE REALIZAÇÃO:
+Dia: 27/08/2026 Time: 15:00 - 15:19
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Criar workflow de compilacao para macOS (Apple Silicon e Intel)
+TEMPO DE REALIZAÇÃO:
+Dia: 28/08/2026 Time: 11:52 - 12:55
+
+Escopo: CRIAR INSTALADOR
+Tarefa: Criar workflow de compilacao para Android (APK)
+TEMPO DE REALIZAÇÃO:
+Dia: 28/08/2026 Time: 11:52 - 12:55
+
+--------------------------------------------------------------------
+
+Escopo: CRIAR GPO
+Tarefa: Publicar o MSI em compartilhamento lido pelas maquinas
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: CRIAR GPO
+Tarefa: Criar GPO de instalacao de software atribuida ao computador
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: CRIAR GPO
+Tarefa: Definir OU alvo e filtro de seguranca
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: CRIAR GPO
+Tarefa: Criar GPO de remocao do RustDesk original
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: CRIAR GPO
+Tarefa: Definir a ordem entre remover e instalar
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: CRIAR GPO
+Tarefa: Documentar o procedimento para replicar nos demais clientes
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+--------------------------------------------------------------------
+
+Escopo: VALIDAR GPO
+Tarefa: Testar em maquina de laboratorio no datacenter
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: VALIDAR GPO
+Tarefa: Conferir aplicacao com gpresult
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: VALIDAR GPO
+Tarefa: Analisar o log do Windows Installer nas falhas
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: VALIDAR GPO
+Tarefa: Investigar nao aplicacao: Fast Startup, MS16-072 e modo sincrono
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: VALIDAR GPO
+Tarefa: Identificar a disputa do msiexec com a tarefa imediata da GPO de remocao
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: VALIDAR GPO
+Tarefa: Desvincular a GPO conflitante e revalidar
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: VALIDAR GPO
+Tarefa: Confirmar instalacao apos reinicio
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: VALIDAR GPO
+Tarefa: Registrar o resultado do teste
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+--------------------------------------------------------------------
+
+Escopo: IMPLEMENTAR GPO
+Tarefa: Implantar em tectop.local
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: IMPLEMENTAR GPO
+Tarefa: Implantar em amp.local
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: IMPLEMENTAR GPO
+Tarefa: Implantar em costaveras.local
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: IMPLEMENTAR GPO
+Tarefa: Implantar em grupoventura.net
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: IMPLEMENTAR GPO
+Tarefa: Acompanhar as primeiras maquinas de cada dominio
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: IMPLEMENTAR GPO
+Tarefa: Conferir as maquinas aparecendo no painel
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: IMPLEMENTAR GPO
+Tarefa: Tratar excecoes e maquinas que nao aplicaram
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+--------------------------------------------------------------------
+
+Escopo: PAINEL DE GERENCIAMENTO
+Tarefa: Levantar a necessidade: ver quem acessa quem e suspender quando preciso
+TEMPO DE REALIZAÇÃO:
+Dia: 27/08/2026 Time: 17:16 - 17:40
+
+Escopo: PAINEL DE GERENCIAMENTO
+Tarefa: Estudar o protocolo do cliente para nao precisar alterar o aplicativo
+TEMPO DE REALIZAÇÃO:
+Dia: 27/08/2026 Time: 17:40 - 18:30
+
+Escopo: PAINEL DE GERENCIAMENTO
+Tarefa: Desenvolver o painel em Python, sem dependencia externa
+TEMPO DE REALIZAÇÃO:
+Dia: 27/08/2026 Time: __:__ - __:__
+
+Escopo: PAINEL DE GERENCIAMENTO
+Tarefa: Tela de sessoes ao vivo, historico e inventario das maquinas
+TEMPO DE REALIZAÇÃO:
+Dia: 27/08/2026 Time: __:__ - __:__
+
+Escopo: PAINEL DE GERENCIAMENTO
+Tarefa: Publicar em Docker no servidor
+TEMPO DE REALIZAÇÃO:
+Dia: 28/08/2026 Time: 09:30 - 10:06
+
+Escopo: PAINEL DE GERENCIAMENTO
+Tarefa: Acao de derrubar sessao em andamento
+TEMPO DE REALIZAÇÃO:
+Dia: 28/08/2026 Time: __:__ - __:__
+
+Escopo: PAINEL DE GERENCIAMENTO
+Tarefa: Bloqueio de entrada e de saida por maquina
+TEMPO DE REALIZAÇÃO:
+Dia: 28/08/2026 Time: __:__ - __:__
+
+Escopo: PAINEL DE GERENCIAMENTO
+Tarefa: Modelo de licenca com prazo de 5, 30, 90 e 365 dias
+TEMPO DE REALIZAÇÃO:
+Dia: 28/08/2026 Time: __:__ - __:__
+
+Escopo: PAINEL DE GERENCIAMENTO
+Tarefa: Geracao de token e pagina publica de ativacao
+TEMPO DE REALIZAÇÃO:
+Dia: 28/08/2026 Time: __:__ - __:__
+
+Escopo: PAINEL DE GERENCIAMENTO
+Tarefa: Modo observando e modo aplicando
+TEMPO DE REALIZAÇÃO:
+Dia: 28/08/2026 Time: __:__ - __:__
+
+Escopo: PAINEL DE GERENCIAMENTO
+Tarefa: Autenticacao por token e limite de tentativas
+TEMPO DE REALIZAÇÃO:
+Dia: 28/08/2026 Time: __:__ - __:__
+
+Escopo: PAINEL DE GERENCIAMENTO
+Tarefa: Corrigir bloqueio que nao liberava ao desbloquear
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: PAINEL DE GERENCIAMENTO
+Tarefa: Tratamento de erro no painel para falha nao ficar silenciosa
+TEMPO DE REALIZAÇÃO:
+Dia: 31/08/2026 Time: 17:10 - 17:28
+
+--------------------------------------------------------------------
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Definir o modelo: maquina do AD autorizada, demais dependem de licenca
+TEMPO DE REALIZAÇÃO:
+Dia: 28/08/2026 Time: __:__ - __:__
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Criar script de exportacao do AD via ADSI, sem exigir RSAT
+TEMPO DE REALIZAÇÃO:
+Dia: 31/08/2026 Time: 15:30 - 16:20
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Adicionar log e validacao do painel antes de varrer o AD
+TEMPO DE REALIZAÇÃO:
+Dia: 31/08/2026 Time: 16:20 - 16:49
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Criar token restrito, que apenas importa lista de AD
+TEMPO DE REALIZAÇÃO:
+Dia: 31/08/2026 Time: 16:49 - 17:01
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Criar versao agendada com endereco e token ja embutidos
+TEMPO DE REALIZAÇÃO:
+Dia: 31/08/2026 Time: 16:49 - 17:01
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Criar wrapper para caminho de rede, que o PowerShell recusa como SYSTEM
+TEMPO DE REALIZAÇÃO:
+Dia: 31/08/2026 Time: 17:40 - 17:46
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Importar o AD de amp.local
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Importar o AD de costaveras.local
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Copiar os arquivos para o NETLOGON do dominio
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Criar a tarefa agendada diaria executando como SYSTEM
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Corrigir os nomes de arquivo alterados no download
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Testar a execucao e conferir o log
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Validar a importacao das 428 maquinas no painel
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: AGENDAR SINCRONISMO DO AD
+Tarefa: Replicar nos demais dominios
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+--------------------------------------------------------------------
+
+Escopo: PENDENTE - NAO EXECUTADO
+Tarefa: Compilar e testar a versao de macOS
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: PENDENTE - NAO EXECUTADO
+Tarefa: Compilar e testar o APK de Android
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: PENDENTE - NAO EXECUTADO
+Tarefa: Bloqueio dentro do aplicativo, com pop-up de token
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+Escopo: PENDENTE - NAO EXECUTADO
+Tarefa: Separar dominio proprio de dominio de cliente no painel
+TEMPO DE REALIZAÇÃO:
+Dia: __/__/2026 Time: __:__ - __:__
+
+====================================================================
