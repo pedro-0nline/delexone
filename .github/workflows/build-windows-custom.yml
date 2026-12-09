@@ -25,7 +25,7 @@ env:
   # Program Files e o titulo no "Adicionar ou remover programas".
   # Precisa bater com config::APP_NAME em libs/hbb_common/src/config.rs.
   APP_NAME: "Shisha"
-  MANUFACTURER: "Tectop Tecnologia"
+  MANUFACTURER: "PPCF"
   VERSION: "1.4.9"
 
   # ---- toolchain (identico ao flutter-build.yml da 1.4.9) ---------------

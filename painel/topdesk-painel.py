@@ -786,7 +786,7 @@ button:hover{background:var(--ac);border-color:var(--ac);color:#202124}
 
 PAGINA = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Painel Shisha &mdash; Tectop Suporte</title>
+<title>Painel PPCF Shisha</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='60' fill='%23202124'/%3E%3Cpath d='M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252' fill='none' stroke='%23F4F1EA' stroke-width='28'/%3E%3Crect x='346' y='120' width='28' height='28' fill='%23F07848'/%3E%3Cg fill='none' stroke='%23F4F1EA' stroke-width='28'%3E%3Cpath d='M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200'/%3E%3Cpath d='M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200'/%3E%3C/g%3E%3Cpolygon points='186,100 214,100 214,304 200,318 186,304' fill='%23F4F1EA'/%3E%3Crect x='214' y='248' width='54' height='28' fill='%23F07848'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#202124">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1214,7 +1214,7 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
       <svg viewBox="0 0 400 400" aria-hidden="true"><path d="M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252" fill="none" stroke="currentColor" stroke-width="28"/><rect x="346" y="120" width="28" height="28" fill="var(--marca)"/><g fill="none" stroke="currentColor" stroke-width="28"><path d="M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200"/><path d="M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200"/></g><polygon points="186,100 214,100 214,304 200,318 186,304" fill="currentColor"/><rect x="214" y="248" width="54" height="28" fill="var(--marca)"/></svg>
     </div>
     <div class="nomes">
-      <div class="nome-sis">Tectop Suporte</div>
+      <div class="nome-sis">PPCF Shisha</div>
       <div class="sub-sis">Painel Shisha &middot; controle de acesso remoto</div>
     </div>
   </div>
@@ -1290,7 +1290,7 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
         stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px">
         <path d="M10 3.5L5.5 8l4.5 4.5"/></svg> Voltar
     </button>
-    <div class="cam">Tectop Suporte <span class="sep">&rsaquo;</span>
+    <div class="cam">PPCF Shisha <span class="sep">&rsaquo;</span>
       <b>Painel Shisha</b> <span class="sep">&rsaquo;</span>
       <span id="trilhaSec">Maquinas</span></div>
   </nav>
@@ -1435,8 +1435,8 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
 <div id="modal" class="modal" hidden><div class="modal-c" id="modalC"></div></div>
 
 <script>
-/* Base do painel: vazia em remoto.tectop.com.br e "/remoto" no Hub de Sistemas
-   (portal.tectop.com.br/remoto/), que tira o prefixo antes de repassar. Tirada
+/* Base do painel: vazia na raiz do dominio e com o prefixo quando atras de um hub
+   que tira o prefixo antes de repassar. Tirada
    do proprio endereco da pagina: o servidor nao precisa saber do hub. */
 const BASE = location.pathname.replace(/[/](ativar[/]?)?$/, '');
 const $ = s => document.getElementById(s);
@@ -2024,7 +2024,7 @@ function pintarUsuario(){
   const rot = document.querySelector('.usuario .rot');
   if(rot && rot.firstChild) rot.firstChild.textContent = nome;
 }
-// "Meu Perfil": quem entrou (conta TecTop) e os fatos da sessao.
+// "Meu Perfil": quem entrou (conta de acesso) e os fatos da sessao.
 function modalSessao(){
   const d = DADOS || {};
   const u = USUARIO || {};
@@ -2287,8 +2287,8 @@ button:disabled:hover{background:var(--fg);border-color:var(--fg);color:var(--bg
   Espacos podem ser digitados, sao ignorados.</div>
 </div>
 <script>
-/* Base do painel: vazia em remoto.tectop.com.br e "/remoto" no Hub de Sistemas
-   (portal.tectop.com.br/remoto/), que tira o prefixo antes de repassar. Tirada
+/* Base do painel: vazia na raiz do dominio e com o prefixo quando atras de um hub
+   que tira o prefixo antes de repassar. Tirada
    do proprio endereco da pagina: o servidor nao precisa saber do hub. */
 const BASE = location.pathname.replace(/[/](ativar[/]?)?$/, '');
 const bt=document.getElementById("bt"), msg=document.getElementById("msg");

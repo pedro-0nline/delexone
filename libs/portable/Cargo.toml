@@ -26,7 +26,7 @@ windows = { version = "0.61", features = [
 native-windows-gui = {version = "1.0", default-features = false, features = ["animation-timer", "image-decoder"]}
 
 [package.metadata.winres]
-LegalCopyright = "Copyright © 2026 Tectop Tecnologia. Todos os direitos reservados."
+LegalCopyright = "Copyright © 2026 PPCF. Todos os direitos reservados."
 ProductName = "Shisha"
 OriginalFilename = "Shisha.exe"
 FileDescription = "Shisha"

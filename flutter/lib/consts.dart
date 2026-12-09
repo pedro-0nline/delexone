@@ -701,9 +701,9 @@ extension WindowsTargetExt on int {
 const kCheckSoftwareUpdateFinish = 'check_software_update_finish';
 
 // ---- Marca TopDesk: enderecos das telas Sobre e do instalador ----
-const String kTopDeskEmpresa = 'Tectop Tecnologia';
-const String kTopDeskSite = 'https://tectop.com.br';
-const String kTopDeskSiteRotulo = 'tectop.com.br';
+const String kTopDeskEmpresa = 'PPCF';
+const String kTopDeskSite = 'https://pedropaulocf.com.br';
+const String kTopDeskSiteRotulo = 'pedropaulocf.com.br';
 // Texto oficial da licenca. Fica no gnu.org de proposito: o repositorio do
 // fork e privado, entao um link para o LICENCE dele seria link morto.
 const String kTopDeskLicenca = 'https://www.gnu.org/licenses/agpl-3.0.html';
