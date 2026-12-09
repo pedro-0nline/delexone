@@ -169,14 +169,14 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
   final Color? divider;
 
   static final light = ColorThemeExtension(
-    border: Color(0xFFCCCCCC),
-    border2: Color(0xFFBBBBBB),
+    border: Color(0xFFD9D3C6),
+    border2: Color(0xFFC9C2B3),
     border3: Colors.black26,
-    highlight: Color(0xFFE5E5E5),
+    highlight: Color(0xFFE9E4D9),
     drag_indicator: Colors.grey[800],
     shadow: Colors.black,
     errorBannerBg: Color(0xFFFDEEEB),
-    me: Colors.green,
+    me: MyTheme.accent,
     toastBg: Colors.black.withOpacity(0.6),
     toastText: Colors.white,
     divider: Colors.black38,
@@ -186,11 +186,11 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
     border: Color(0xFF555555),
     border2: Color(0xFFE5E5E5),
     border3: Colors.white24,
-    highlight: Color(0xFF3F3F3F),
+    highlight: Color(0xFF3A3B3F),
     drag_indicator: Colors.grey,
     shadow: Colors.grey,
     errorBannerBg: Color(0xFF470F2D),
-    me: Colors.greenAccent,
+    me: MyTheme.accent,
     toastBg: Colors.white.withOpacity(0.6),
     toastText: Colors.black,
     divider: Colors.white38,
@@ -250,22 +250,30 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
 class MyTheme {
   MyTheme._();
 
-  static const Color grayBg = Color(0xFFEFEFF2);
-  static const Color accent = Color(0xFF388A31);
-  static const Color accent50 = Color(0x77388A31);
-  static const Color accent80 = Color(0xAA388A31);
-  static const Color canvasColor = Color(0xFF212121);
-  static const Color border = Color(0xFFCCCCCC);
-  static const Color idColor = Color(0xFF00B6F0);
+  // Identidade PPCF ("papel tecnico", Paleta 03): branco quente #F4F1EA,
+  // grafite #202124 e um unico acento laranja #F07848 - os mesmos tokens do
+  // portfolio. Texto sobre o laranja vai em grafite (contraste ~6:1), nunca
+  // em branco.
+  static const Color paper = Color(0xFFF4F1EA);
+  static const Color paperSurface = Color(0xFFFBF9F4);
+  static const Color graphite = Color(0xFF202124);
+  static const Color graphiteSurface = Color(0xFF26272A);
+  static const Color graphiteRaised = Color(0xFF2B2C30);
+  static const Color grayBg = Color(0xFFF1EDE4);
+  static const Color accent = Color(0xFFF07848);
+  static const Color accent50 = Color(0x77F07848);
+  static const Color accent80 = Color(0xAAF07848);
+  static const Color canvasColor = Color(0xFF1B1C1E);
+  static const Color border = Color(0xFFD9D3C6);
+  static const Color idColor = Color(0xFFF07848);
   static const Color darkGray = Color.fromARGB(255, 148, 148, 148);
-  static const Color cmIdColor = Color(0xFF21790B);
-  static const Color dark = Colors.black87;
-  static const Color button = Color(0xFF45AA3D);
-  static const Color hoverBorder = Color(0xFF999999);
-  // Cor de marca: verde extraido da logo (#388A31). "primary" e a variante mais
-  // clara que o Material usa em estados selecionados, mantendo a mesma relacao
-  // de luminosidade que o azul original tinha com Colors.blue.
-  static const Color primary = Color(0xFF3E9937);
+  static const Color cmIdColor = Color(0xFFD9622F);
+  static const Color dark = graphite;
+  static const Color button = Color(0xFFF07848);
+  static const Color hoverBorder = Color(0xFF9C978C);
+  // "primary" e o que o Material usa em estados selecionados (switch, radio,
+  // checkbox, foco): o proprio acento da marca.
+  static const Color primary = Color(0xFFF07848);
 
   // ListTile
   static const ListTileThemeData listTileTheme = ListTileThemeData(
@@ -379,9 +387,9 @@ class MyTheme {
     // https://stackoverflow.com/questions/77537315/after-upgrading-to-flutter-3-16-the-app-bar-background-color-button-size-and
     useMaterial3: false,
     brightness: Brightness.light,
-    hoverColor: Color.fromARGB(255, 224, 224, 224),
-    scaffoldBackgroundColor: Colors.white,
-    dialogBackgroundColor: Colors.white,
+    hoverColor: Color(0xFFE9E4D9),
+    scaffoldBackgroundColor: paperSurface,
+    dialogBackgroundColor: paperSurface,
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
     ),
@@ -407,17 +415,17 @@ class MyTheme {
           )
         : null,
     textTheme: const TextTheme(
-        titleLarge: TextStyle(fontSize: 19, color: Colors.black87),
-        titleSmall: TextStyle(fontSize: 14, color: Colors.black87),
-        bodySmall: TextStyle(fontSize: 12, color: Colors.black87, height: 1.25),
+        titleLarge: TextStyle(fontSize: 19, color: graphite),
+        titleSmall: TextStyle(fontSize: 14, color: graphite),
+        bodySmall: TextStyle(fontSize: 12, color: graphite, height: 1.25),
         bodyMedium:
-            TextStyle(fontSize: 14, color: Colors.black87, height: 1.25),
+            TextStyle(fontSize: 14, color: graphite, height: 1.25),
         labelLarge: TextStyle(fontSize: 16.0, color: MyTheme.accent80)),
     cardColor: grayBg,
-    hintColor: Color(0xFFAAAAAA),
+    hintColor: Color(0xFF9C978C),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     tabBarTheme: const TabBarTheme(
-      labelColor: Colors.black87,
+      labelColor: graphite,
     ),
     tooltipTheme: tooltipTheme(),
     splashColor: (isDesktop || isWebDesktop) ? Colors.transparent : null,
@@ -436,17 +444,19 @@ class MyTheme {
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: MyTheme.accent,
+        foregroundColor: graphite,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(4.0),
         ),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         backgroundColor: grayBg,
-        foregroundColor: Colors.black87,
+        foregroundColor: graphite,
+        side: BorderSide(color: Color(0x42202124), width: 1),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(4.0),
         ),
       ),
     ),
@@ -456,15 +466,19 @@ class MyTheme {
     listTileTheme: listTileTheme,
     menuBarTheme: MenuBarThemeData(
         style:
-            MenuStyle(backgroundColor: MaterialStatePropertyAll(Colors.white))),
+            MenuStyle(backgroundColor: MaterialStatePropertyAll(paperSurface))),
     colorScheme: ColorScheme.light(
-        primary: MyTheme.primary, secondary: accent, background: grayBg),
+        primary: MyTheme.primary,
+        onPrimary: graphite,
+        secondary: accent,
+        onSecondary: graphite,
+        background: grayBg),
     popupMenuTheme: PopupMenuThemeData(
-        color: Colors.white,
+        color: paperSurface,
         shape: RoundedRectangleBorder(
           side: BorderSide(
               color: (isDesktop || isWebDesktop)
-                  ? Color(0xFFECECEC)
+                  ? Color(0xFFE2DCCF)
                   : Colors.transparent),
           borderRadius: BorderRadius.all(Radius.circular(8.0)),
         )),
@@ -477,9 +491,9 @@ class MyTheme {
   static ThemeData darkTheme = ThemeData(
     useMaterial3: false,
     brightness: Brightness.dark,
-    hoverColor: Color.fromARGB(255, 45, 46, 53),
-    scaffoldBackgroundColor: Color(0xFF18191E),
-    dialogBackgroundColor: Color(0xFF18191E),
+    hoverColor: Color(0xFF323337),
+    scaffoldBackgroundColor: graphite,
+    dialogBackgroundColor: graphite,
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
     ),
@@ -489,14 +503,14 @@ class MyTheme {
         borderRadius: BorderRadius.circular(18.0),
         side: BorderSide(
           width: 1,
-          color: Color(0xFF24252B),
+          color: graphiteRaised,
         ),
       ),
     ),
     scrollbarTheme: scrollbarThemeDark,
     inputDecorationTheme: (isDesktop || isWebDesktop)
         ? InputDecorationTheme(
-            fillColor: Color(0xFF24252B),
+            fillColor: graphiteRaised,
             filled: true,
             isDense: true,
             border: OutlineInputBorder(
@@ -515,7 +529,7 @@ class MyTheme {
         color: accent80,
       ),
     ),
-    cardColor: Color(0xFF24252B),
+    cardColor: graphiteRaised,
     visualDensity: VisualDensity.adaptivePlatformDensity,
     tabBarTheme: const TabBarTheme(
       labelColor: Colors.white70,
@@ -539,22 +553,22 @@ class MyTheme {
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: MyTheme.accent,
-        foregroundColor: Colors.white,
+        foregroundColor: graphite,
         disabledForegroundColor: Colors.white70,
         disabledBackgroundColor: Colors.white10,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(4.0),
         ),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        backgroundColor: Color(0xFF24252B),
+        backgroundColor: graphiteRaised,
         side: BorderSide(color: Colors.white12, width: 0.5),
         disabledForegroundColor: Colors.white70,
         foregroundColor: Colors.white70,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(4.0),
         ),
       ),
     ),
@@ -564,11 +578,13 @@ class MyTheme {
     listTileTheme: listTileTheme,
     menuBarTheme: MenuBarThemeData(
         style: MenuStyle(
-            backgroundColor: MaterialStatePropertyAll(Color(0xFF121212)))),
+            backgroundColor: MaterialStatePropertyAll(canvasColor))),
     colorScheme: ColorScheme.dark(
       primary: MyTheme.primary,
+      onPrimary: graphite,
       secondary: accent,
-      background: Color(0xFF24252B),
+      onSecondary: graphite,
+      background: graphiteRaised,
     ),
     popupMenuTheme: PopupMenuThemeData(
         shape: RoundedRectangleBorder(

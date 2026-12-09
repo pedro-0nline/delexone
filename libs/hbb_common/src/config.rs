@@ -73,7 +73,7 @@ lazy_static::lazy_static! {
     // usuario em "custom-rendezvous-server" continua tendo prioridade sobre isto.
     pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new(RENDEZVOUS_SERVERS[0].to_owned());
     pub static ref EXE_RENDEZVOUS_SERVER: RwLock<String> = Default::default();
-    pub static ref APP_NAME: RwLock<String> = RwLock::new("TopDesk".to_owned());
+    pub static ref APP_NAME: RwLock<String> = RwLock::new("Shisha".to_owned());
     static ref KEY_PAIR: Mutex<Option<KeyPair>> = Default::default();
     static ref USER_DEFAULT_CONFIG: RwLock<(UserDefaultConfig, Instant)> = RwLock::new((UserDefaultConfig::load(), Instant::now()));
     pub static ref NEW_STORED_PEER_CONFIG: Mutex<HashSet<String>> = Default::default();
@@ -136,8 +136,8 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RENDEZVOUS_SERVERS: &[&str] = &["remoto.tectop.com.br"];
-pub const RS_PUB_KEY: &str = "wvz1BaUqzbqX5Ih0Ea3g23WmXu5tIMUxnndveNcTGzw=";
+pub const RENDEZVOUS_SERVERS: &[&str] = &["shisha.pedropaulocf.com"];
+pub const RS_PUB_KEY: &str = "X8CCkiw+Ph499mCaREz4v8pvoGYCWomiYn3ki2flS+4=";
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
 pub const RELAY_PORT: i32 = 21117;

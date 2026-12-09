@@ -404,7 +404,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                   alignment: Alignment.center,
                   // Marca, nao traduzida: substitui o titulo generico translate("Your Desktop").
                   child: Text(
-                    "TopDesk",
+                    "Shisha",
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),

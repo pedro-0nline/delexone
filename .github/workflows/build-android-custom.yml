@@ -1,4 +1,4 @@
-# Build do TopDesk para Android (APK).
+# Build do Shisha para Android (APK).
 #
 # O APK sai assinado com a chave de DEBUG do Android, porque nao ha keystore de
 # release configurada. Isso e suficiente para instalar manualmente ("origens
@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 env:
-  APP_NAME: "TopDesk"
+  APP_NAME: "Shisha"
   VERSION: "1.4.9"
 
   RUST_VERSION: "1.75"

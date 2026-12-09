@@ -1,6 +1,6 @@
-# TopDesk
+# Shisha
 
-TopDesk é o aplicativo de acesso remoto da **Tectop Tecnologia**, usado para
+Shisha (antes chamado TopDesk) é o aplicativo de acesso remoto da **Tectop Tecnologia**, usado para
 prestar suporte técnico aos seus clientes. É um fork do
 [RustDesk](https://github.com/rustdesk/rustdesk), distribuído sob a mesma
 licença, a [AGPL-3.0](LICENCE).
@@ -29,7 +29,7 @@ repositório, pelos workflows em [.github/workflows](.github/workflows):
 ## Privacy policy
 
 See [PRIVACIDADE.md](PRIVACIDADE.md) (in Portuguese, with an English summary).
-TopDesk sends device and session data only to servers operated by Tectop
+Shisha sends device and session data only to servers operated by Tectop
 Tecnologia, for technical support, security and license management.
 
 ## Licença

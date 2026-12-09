@@ -24,7 +24,7 @@ env:
   # APP_NAME define o nome do .exe instalado, o nome do servico, a pasta em
   # Program Files e o titulo no "Adicionar ou remover programas".
   # Precisa bater com config::APP_NAME em libs/hbb_common/src/config.rs.
-  APP_NAME: "TopDesk"
+  APP_NAME: "Shisha"
   MANUFACTURER: "Tectop Tecnologia"
   VERSION: "1.4.9"
 

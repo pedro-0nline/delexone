@@ -20,7 +20,7 @@
 [CmdletBinding()]
 param(
     # Dá para sobrescrever na linha de comando, mas o padrao ja serve.
-    [string] $Painel = 'https://remoto.tectop.com.br',
+    [string] $Painel = 'https://shisha.pedropaulocf.com',
     [string] $Token  = 'TEW5MmfpFxgAb0P3Z1S2HJGvzCtIQ4yYrdRNl8Dk',
     [string] $Dominio,
     [string] $Raiz,

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Painel TopDesk - ver quem esta conectado a quem, derrubar sessoes e suspender
+Painel Shisha (antigo TopDesk) - ver quem esta conectado a quem, derrubar sessoes e suspender
 maquinas. Sem RustDesk Server Pro.
 
 COMO FUNCIONA
@@ -153,16 +153,32 @@ def de_proxy_confiavel(ip):
 
 PAGINA_HTTPS = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Use HTTPS</title><style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-background:#0f1113;color:#e6e9ec;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
-.cx{max-width:520px;background:#1d2125;border:1px solid #262c33;border-radius:10px;padding:28px}
-h1{margin:0 0 10px;font-size:19px}
-p{margin:0 0 14px;color:#9aa5ac}
-a{display:inline-block;margin-top:6px;padding:10px 18px;border-radius:8px;
-background:#4FB544;color:#0f1a0e;font-weight:600;text-decoration:none}
-code{background:#16191c;padding:2px 6px;border-radius:4px;font-size:13px}
+<title>Use HTTPS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='60' fill='%23202124'/%3E%3Cpath d='M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252' fill='none' stroke='%23F4F1EA' stroke-width='28'/%3E%3Crect x='346' y='120' width='28' height='28' fill='%23F07848'/%3E%3Cg fill='none' stroke='%23F4F1EA' stroke-width='28'%3E%3Cpath d='M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200'/%3E%3Cpath d='M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200'/%3E%3C/g%3E%3Cpolygon points='186,100 214,100 214,304 200,318 186,304' fill='%23F4F1EA'/%3E%3Crect x='214' y='248' width='54' height='28' fill='%23F07848'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#202124">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F4F1EA;--card:#FBF9F4;--fg:#202124;--mut:rgba(32,33,36,.66);
+--bd:rgba(32,33,36,.16);--bd2:rgba(32,33,36,.4);--ac:#F07848;--ok:#3F7D4E;--dang:#B83A2E;--dang-bg:rgba(184,58,46,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#202124;--card:#26272A;--fg:#F4F1EA;
+--mut:rgba(244,241,234,.66);--bd:rgba(244,241,234,.14);--bd2:rgba(244,241,234,.38);--ok:#7DBE8C;--dang:#F0786C;--dang-bg:rgba(240,120,108,.12)}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+background:var(--bg);color:var(--fg);font:14px/1.6 "JetBrains Mono","Courier New",monospace;-webkit-font-smoothing:antialiased}
+.selo{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:11px;font-weight:500;
+letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.selo svg{width:30px;height:30px;color:var(--fg);flex:none}
+h1{margin:0 0 6px;font:400 34px/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--ac)}
+.cx{max-width:520px;background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--ac);padding:30px}
+p{margin:0 0 14px;color:var(--mut)}
+a{display:inline-block;margin-top:6px;padding:12px 20px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);
+font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:.2s}
+a:hover{background:var(--ac);border-color:var(--ac);color:#202124}
+code{background:var(--bg);border:1px solid var(--bd);padding:2px 6px;font-size:12.5px}
 </style></head><body><div class="cx">
+<div class="selo"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252" fill="none" stroke="currentColor" stroke-width="28"/><rect x="346" y="120" width="28" height="28" fill="var(--ac)"/><g fill="none" stroke="currentColor" stroke-width="28"><path d="M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200"/><path d="M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200"/></g><polygon points="186,100 214,100 214,304 200,318 186,304" fill="currentColor"/><rect x="214" y="248" width="54" height="28" fill="var(--ac)"/></svg><span>PPCF &middot; Shisha</span></div>
 <h1>Este endereco exige HTTPS</h1>
 <p>Voce chegou por HTTP. O painel e a ativacao so respondem por conexao segura.</p>
 <p>Abra <code>{{URL}}</code></p>
@@ -723,32 +739,46 @@ def consultar():
 PAGINA_LOGIN = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Painel TopDesk - Entrar</title><style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-background:#0f1113;color:#e6e9ec;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
-form{width:100%;max-width:380px;background:#1d2125;border:1px solid #262c33;border-radius:12px;padding:28px}
-h1{margin:0 0 4px;font-size:19px}
-p{margin:0 0 18px;color:#9aa5ac}
-label{display:block;margin:12px 0 6px;font-size:13px;color:#9aa5ac}
-input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:8px;border:1px solid #333b44;
-background:#0f1113;color:#e6e9ec;font:inherit}
-input:focus{outline:2px solid #35892a;outline-offset:1px;border-color:#35892a}
-button{margin-top:18px;width:100%;padding:11px;border:0;border-radius:8px;background:#35892a;color:#fff;
-font:inherit;font-weight:600;cursor:pointer}
-button:hover{background:#3f9c33}
-.erro{margin:0 0 6px;padding:9px 12px;border-radius:8px;background:#3a1d1d;color:#ffb4a8;font-size:14px}
-.rodape{margin:16px 0 0;font-size:12.5px;color:#7d888f}
+<title>Painel Shisha - Entrar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='60' fill='%23202124'/%3E%3Cpath d='M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252' fill='none' stroke='%23F4F1EA' stroke-width='28'/%3E%3Crect x='346' y='120' width='28' height='28' fill='%23F07848'/%3E%3Cg fill='none' stroke='%23F4F1EA' stroke-width='28'%3E%3Cpath d='M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200'/%3E%3Cpath d='M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200'/%3E%3C/g%3E%3Cpolygon points='186,100 214,100 214,304 200,318 186,304' fill='%23F4F1EA'/%3E%3Crect x='214' y='248' width='54' height='28' fill='%23F07848'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#202124">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F4F1EA;--card:#FBF9F4;--fg:#202124;--mut:rgba(32,33,36,.66);
+--bd:rgba(32,33,36,.16);--bd2:rgba(32,33,36,.4);--ac:#F07848;--ok:#3F7D4E;--dang:#B83A2E;--dang-bg:rgba(184,58,46,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#202124;--card:#26272A;--fg:#F4F1EA;
+--mut:rgba(244,241,234,.66);--bd:rgba(244,241,234,.14);--bd2:rgba(244,241,234,.38);--ok:#7DBE8C;--dang:#F0786C;--dang-bg:rgba(240,120,108,.12)}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+background:var(--bg);color:var(--fg);font:14px/1.6 "JetBrains Mono","Courier New",monospace;-webkit-font-smoothing:antialiased}
+.selo{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:11px;font-weight:500;
+letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.selo svg{width:30px;height:30px;color:var(--fg);flex:none}
+h1{margin:0 0 6px;font:400 34px/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--ac)}
+form{width:100%;max-width:400px;background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--ac);padding:30px}
+p{margin:0 0 20px;color:var(--mut);font-size:13px}
+label{display:block;margin:14px 0 6px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--bd2);background:var(--bg);color:var(--fg);font:inherit}
+input:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:var(--ac)}
+button{margin-top:22px;width:100%;padding:13px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);
+font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.2s}
+button:hover{background:var(--ac);border-color:var(--ac);color:#202124}
+.erro{margin:0 0 6px;padding:9px 12px;border-left:3px solid var(--dang);background:var(--dang-bg);color:var(--dang);font-size:13px}
+.rodape{margin:18px 0 0;font-size:11.5px;color:var(--mut);border-top:1px solid var(--bd);padding-top:14px}
 </style></head><body>
 <form method="post" action="entrar">
-  <h1>Painel TopDesk</h1>
-  <p>Entre com a sua conta TecTop (a mesma do Chat).</p>
+  <div class="selo"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252" fill="none" stroke="currentColor" stroke-width="28"/><rect x="346" y="120" width="28" height="28" fill="var(--ac)"/><g fill="none" stroke="currentColor" stroke-width="28"><path d="M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200"/><path d="M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200"/></g><polygon points="186,100 214,100 214,304 200,318 186,304" fill="currentColor"/><rect x="214" y="248" width="54" height="28" fill="var(--ac)"/></svg><span>PPCF &middot; Shisha</span></div>
+  <h1>Painel <em>Shisha</em></h1>
+  <p>Entre com a sua conta de acesso.</p>
   {{ERRO}}
   <label for="email">E-mail</label>
   <input id="email" name="email" type="email" autocomplete="username" required autofocus value="{{EMAIL}}">
   <label for="senha">Senha</label>
   <input id="senha" name="senha" type="password" autocomplete="current-password" required>
   <button type="submit">Entrar</button>
-  <p class="rodape">Acesso para quem tem a permissao Acesso Remoto no Chat TecTop.</p>
+  <p class="rodape">Acesso para quem tem a permissao Acesso Remoto.</p>
 </form>
 </body></html>
 """
@@ -756,103 +786,130 @@ button:hover{background:#3f9c33}
 
 PAGINA = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Painel TopDesk &mdash; Tectop Suporte</title><style>
+<title>Painel Shisha &mdash; Tectop Suporte</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='60' fill='%23202124'/%3E%3Cpath d='M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252' fill='none' stroke='%23F4F1EA' stroke-width='28'/%3E%3Crect x='346' y='120' width='28' height='28' fill='%23F07848'/%3E%3Cg fill='none' stroke='%23F4F1EA' stroke-width='28'%3E%3Cpath d='M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200'/%3E%3Cpath d='M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200'/%3E%3C/g%3E%3Cpolygon points='186,100 214,100 214,304 200,318 186,304' fill='%23F4F1EA'/%3E%3Crect x='214' y='248' width='54' height='28' fill='%23F07848'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#202124">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
 /* ==========================================================================
-   TOKENS DE COR  -  identidade Tectop Suporte
-   Verde da marca #388A31, amostrado do proprio logo (flutter/assets/logo.png).
-   No escuro ele sobe para #4FB544: mesma matiz (114 graus), mais claro e mais
-   saturado, para manter contraste sobre fundo carvao.
+   TOKENS  -  identidade PPCF ("papel tecnico", Paleta 03)
+   Branco quente #F4F1EA + grafite #202124 + um unico acento laranja #F07848,
+   tirados do kit de identidade do portfolio. Verde/vermelho/ambar ficam so
+   como cores de ESTADO (online, bloqueado, alerta), dessaturados para
+   conversar com o papel - nunca como decoracao.
    ========================================================================== */
 :root{
   color-scheme:light;
-  --bg:#F4F6F5;
-  --surf:#FFFFFF;
-  --surf2:#F7F9F8;
-  --surf3:#EDF0EF;
-  --bd:#E2E6E4;
-  --bd2:#D2D8D5;
-  --fg:#14181B;
-  --mut:#5F6B72;
-  --mut2:#8A959B;
+  --bg:#F4F1EA;
+  --surf:#FBF9F4;
+  --surf2:#F1EDE4;
+  --surf3:#E9E4D9;
+  --bd:rgba(32,33,36,.12);
+  --bd2:rgba(32,33,36,.26);
+  --fg:#202124;
+  --mut:rgba(32,33,36,.66);
+  --mut2:rgba(32,33,36,.46);
 
-  --marca:#388A31;
-  --marca-forte:#2E7328;
-  --marca-fg:#FFFFFF;
-  --marca-bg:rgba(56,138,49,.10);
-  --marca-bd:rgba(56,138,49,.28);
+  /* acento da marca */
+  --marca:#F07848;
+  --marca-forte:#E2643A;
+  --marca-fg:#202124;
+  --marca-bg:rgba(240,120,72,.12);
+  --marca-bd:rgba(240,120,72,.40);
+  /* tinta: botao primario e item ativo invertem grafite/papel */
+  --tinta:#202124;
+  --tinta-fg:#F4F1EA;
 
-  --dang:#C2352F;
-  --dang-forte:#A32B26;
-  --dang-bg:rgba(194,53,47,.10);
-  --dang-bd:rgba(194,53,47,.28);
+  /* estado "ok/online" */
+  --ok:#3F7D4E;
+  --ok-bg:rgba(63,125,78,.10);
+  --ok-bd:rgba(63,125,78,.32);
 
-  --roxo:#6D4AC4;
-  --roxo-forte:#5B3BAA;
+  --dang:#B83A2E;
+  --dang-forte:#9C2F25;
+  --dang-bg:rgba(184,58,46,.09);
+  --dang-bd:rgba(184,58,46,.30);
 
-  --warn:#B5761A;
-  --warn-bg:rgba(181,118,26,.10);
-  --warn-bd:rgba(181,118,26,.28);
+  --roxo:#202124;
+  --roxo-forte:#3A3B3F;
 
-  --sombra:0 1px 2px rgba(16,24,32,.06), 0 1px 3px rgba(16,24,32,.05);
-  --sombra-md:0 2px 6px rgba(16,24,32,.08), 0 1px 2px rgba(16,24,32,.05);
-  --r:10px; --r-sm:8px;
+  --warn:#A87B12;
+  --warn-bg:rgba(168,123,18,.10);
+  --warn-bd:rgba(168,123,18,.32);
+
+  --sombra:none;
+  --sombra-md:0 2px 10px rgba(32,33,36,.10);
+  --r:3px; --r-sm:2px;
   --cab-h:64px; --lat-w:224px; --lat-w-min:64px;
+  --f-display:"Instrument Serif",Georgia,serif;
+  --f-mono:"JetBrains Mono","Courier New",monospace;
 }
 /* escolha explicita do usuario vence o sistema, nos dois sentidos */
 :root[data-tema="dark"]{
   color-scheme:dark;
-  --bg:#16191C;
-  --surf:#1D2125;
-  --surf2:#23282D;
-  --surf3:#2A3037;
-  --bd:rgba(255,255,255,.08);
-  --bd2:rgba(255,255,255,.15);
-  --fg:#E8ECEF;
-  --mut:#9AA5AC;
-  --mut2:#6F7A81;
+  --bg:#202124;
+  --surf:#26272A;
+  --surf2:#2B2C30;
+  --surf3:#323337;
+  --bd:rgba(244,241,234,.12);
+  --bd2:rgba(244,241,234,.26);
+  --fg:#F4F1EA;
+  --mut:rgba(244,241,234,.66);
+  --mut2:rgba(244,241,234,.44);
 
-  --marca:#4FB544;
-  --marca-forte:#5CC450;
-  --marca-fg:#0F1A0E;
-  --marca-bg:rgba(79,181,68,.16);
-  --marca-bd:rgba(79,181,68,.38);
+  --marca:#F07848;
+  --marca-forte:#F48B61;
+  --marca-fg:#202124;
+  --marca-bg:rgba(240,120,72,.16);
+  --marca-bd:rgba(240,120,72,.42);
+  --tinta:#F4F1EA;
+  --tinta-fg:#202124;
 
-  --dang:#F0564F;
-  --dang-forte:#F56A64;
-  --dang-bg:rgba(240,86,79,.16);
-  --dang-bd:rgba(240,86,79,.38);
+  --ok:#7DBE8C;
+  --ok-bg:rgba(125,190,140,.14);
+  --ok-bd:rgba(125,190,140,.36);
 
-  --roxo:#9B7BE8;
-  --roxo-forte:#AC8FF0;
+  --dang:#F0786C;
+  --dang-forte:#F48E84;
+  --dang-bg:rgba(240,120,108,.14);
+  --dang-bd:rgba(240,120,108,.38);
 
-  --warn:#D9A03A;
-  --warn-bg:rgba(217,160,58,.16);
-  --warn-bd:rgba(217,160,58,.38);
+  --roxo:#F4F1EA;
+  --roxo-forte:#FFFFFF;
+
+  --warn:#E0B44A;
+  --warn-bg:rgba(224,180,74,.14);
+  --warn-bd:rgba(224,180,74,.36);
 
   --sombra:none;
-  --sombra-md:0 2px 8px rgba(0,0,0,.35);
+  --sombra-md:0 2px 10px rgba(0,0,0,.40);
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-tema="light"]){
     color-scheme:dark;
-    --bg:#16191C; --surf:#1D2125; --surf2:#23282D; --surf3:#2A3037;
-    --bd:rgba(255,255,255,.08); --bd2:rgba(255,255,255,.15);
-    --fg:#E8ECEF; --mut:#9AA5AC; --mut2:#6F7A81;
-    --marca:#4FB544; --marca-forte:#5CC450; --marca-fg:#0F1A0E;
-    --marca-bg:rgba(79,181,68,.16); --marca-bd:rgba(79,181,68,.38);
-    --dang:#F0564F; --dang-forte:#F56A64;
-    --dang-bg:rgba(240,86,79,.16); --dang-bd:rgba(240,86,79,.38);
-    --roxo:#9B7BE8; --roxo-forte:#AC8FF0;
-    --warn:#D9A03A; --warn-bg:rgba(217,160,58,.16); --warn-bd:rgba(217,160,58,.38);
-    --sombra:none; --sombra-md:0 2px 8px rgba(0,0,0,.35);
+    --bg:#202124; --surf:#26272A; --surf2:#2B2C30; --surf3:#323337;
+    --bd:rgba(244,241,234,.12); --bd2:rgba(244,241,234,.26);
+    --fg:#F4F1EA; --mut:rgba(244,241,234,.66); --mut2:rgba(244,241,234,.44);
+    --marca:#F07848; --marca-forte:#F48B61; --marca-fg:#202124;
+    --marca-bg:rgba(240,120,72,.16); --marca-bd:rgba(240,120,72,.42);
+    --tinta:#F4F1EA; --tinta-fg:#202124;
+    --ok:#7DBE8C; --ok-bg:rgba(125,190,140,.14); --ok-bd:rgba(125,190,140,.36);
+    --dang:#F0786C; --dang-forte:#F48E84;
+    --dang-bg:rgba(240,120,108,.14); --dang-bd:rgba(240,120,108,.38);
+    --roxo:#F4F1EA; --roxo-forte:#FFFFFF;
+    --warn:#E0B44A; --warn-bg:rgba(224,180,74,.14); --warn-bd:rgba(224,180,74,.36);
+    --sombra:none; --sombra-md:0 2px 10px rgba(0,0,0,.40);
   }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);
-  font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  font:13px/1.55 var(--f-mono);-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;letter-spacing:-.01em}
+::selection{background:var(--marca);color:#202124}
+:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
 .sub{color:var(--mut);font-size:12.5px}
-.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+.mono{font-family:var(--f-mono);font-size:12.5px}
 .nowrap{white-space:nowrap}
 
 /* ==========================================================================
@@ -862,18 +919,17 @@ h1,h2,h3{margin:0;letter-spacing:-.01em}
   display:flex;align-items:center;gap:14px;padding:0 20px;
   background:var(--surf);border-bottom:1px solid var(--bd);box-shadow:var(--sombra)}
 .cab .marca{display:flex;align-items:center;gap:11px;min-width:0}
-.cab .logo{width:36px;height:36px;border-radius:50%;flex:none;
-  background:var(--marca-bg);border:1px solid var(--marca-bd);
+.cab .logo{width:34px;height:34px;flex:none;color:var(--fg);
   display:flex;align-items:center;justify-content:center}
-.cab .logo svg{width:22px;height:22px;display:block}
+.cab .logo svg{width:34px;height:34px;display:block}
 .cab .nomes{min-width:0}
-.cab .nome-sis{font-size:15px;font-weight:700;line-height:1.15;color:var(--marca)}
-.cab .sub-sis{font-size:11.5px;color:var(--mut);line-height:1.3}
+.cab .nome-sis{font:400 22px/1 var(--f-display);letter-spacing:-.005em;color:var(--fg)}
+.cab .sub-sis{font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);line-height:1.3;margin-top:3px}
 .cab .dir{margin-left:auto;display:flex;align-items:center;gap:9px}
 .usuario{display:flex;align-items:center;gap:9px;padding-right:5px}
 .avatar{width:31px;height:31px;border-radius:50%;flex:none;display:flex;
-  align-items:center;justify-content:center;font-size:11.5px;font-weight:700;
-  background:var(--marca);color:var(--marca-fg);letter-spacing:.02em}
+  align-items:center;justify-content:center;font-size:11px;font-weight:700;
+  background:var(--tinta);color:var(--tinta-fg);letter-spacing:.04em}
 .usuario .rot{font-size:12.5px;color:var(--fg);font-weight:600;line-height:1.2}
 .usuario .rot small{display:block;font-size:11px;color:var(--mut);font-weight:400}
 .sino{position:relative;width:36px;height:36px;border-radius:var(--r-sm);
@@ -907,7 +963,7 @@ h1,h2,h3{margin:0;letter-spacing:-.01em}
 :root[data-lat="min"] .lat{width:var(--lat-w-min);padding:14px 8px}
 .lat-topo{display:flex;align-items:center;gap:8px;padding:0 8px 10px;margin-bottom:4px;
   border-bottom:1px solid var(--bd)}
-.lat-topo .rot{font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--mut2)}
+.lat-topo .rot{font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2)}
 .lat-topo button{margin-left:auto;width:26px;height:26px;flex:none;border-radius:6px;
   border:1px solid var(--bd);background:transparent;color:var(--mut);cursor:pointer;
   display:flex;align-items:center;justify-content:center;transition:.12s}
@@ -921,8 +977,11 @@ h1,h2,h3{margin:0;letter-spacing:-.01em}
   border:0;background:transparent;color:var(--mut);font:inherit;font-size:13.5px;
   cursor:pointer;text-align:left;width:100%;transition:.12s;position:relative}
 .item:hover{background:var(--surf3);color:var(--fg)}
-.item.ativo{background:var(--marca);color:var(--marca-fg);font-weight:600}
-.item.ativo:hover{background:var(--marca)}
+.item.ativo{background:var(--tinta);color:var(--tinta-fg);font-weight:500}
+.item.ativo:hover{background:var(--tinta)}
+/* bloco laranja do simbolo PPCF marcando o item ativo */
+.item.ativo::before{content:"";position:absolute;left:0;top:50%;width:4px;height:14px;
+  transform:translateY(-50%);background:var(--marca)}
 .item svg{width:17px;height:17px;flex:none}
 .item .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .qt{font-size:11px;font-variant-numeric:tabular-nums;opacity:.75}
@@ -952,7 +1011,7 @@ h1,h2,h3{margin:0;letter-spacing:-.01em}
 .card-h{padding:16px 20px;border-bottom:1px solid var(--bd);
   display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
 .card-h>div:first-child{flex:1 1 420px;min-width:0}
-.card-h .tit{font-size:15px;font-weight:700}
+.card-h .tit{font:400 23px/1.1 var(--f-display);letter-spacing:-.005em}
 .card-h .desc{font-size:12.5px;color:var(--mut);margin-top:3px;max-width:96ch}
 .card-h .desc b{color:var(--fg);font-weight:600}
 .card-h .acoes{margin-left:auto;display:flex;gap:8px;align-items:center}
@@ -968,12 +1027,13 @@ button{font:inherit}
 .bt:hover{background:var(--surf3);border-color:var(--mut2)}
 .bt:disabled{opacity:.4;cursor:default}
 .bt:disabled:hover{background:var(--surf);border-color:var(--bd2)}
-.bt.verde{background:var(--marca);border-color:var(--marca);color:var(--marca-fg);font-weight:600}
-.bt.verde:hover{background:var(--marca-forte);border-color:var(--marca-forte)}
+.bt.verde{background:var(--tinta);border-color:var(--tinta);color:var(--tinta-fg);font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+.bt.verde:hover{background:var(--marca);border-color:var(--marca);color:var(--marca-fg)}
 .bt.vermelho{background:var(--dang);border-color:var(--dang);color:#fff;font-weight:600}
 .bt.vermelho:hover{background:var(--dang-forte);border-color:var(--dang-forte)}
-.bt.roxo{background:var(--roxo);border-color:var(--roxo);color:#fff;font-weight:600}
-.bt.roxo:hover{background:var(--roxo-forte);border-color:var(--roxo-forte)}
+.bt.roxo{background:transparent;border-color:var(--marca);color:var(--marca);font-weight:700}
+.bt.roxo:hover{background:var(--marca);border-color:var(--marca);color:var(--marca-fg)}
 .bt.fantasma{background:transparent;border-color:var(--bd);color:var(--mut)}
 .bt.fantasma:hover{color:var(--fg);border-color:var(--bd2);background:var(--surf2)}
 
@@ -1007,12 +1067,12 @@ select:focus{outline:none;border-color:var(--marca);box-shadow:0 0 0 3px var(--m
    ========================================================================== */
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
   padding:3px 10px;border-radius:99px;border:1px solid;white-space:nowrap}
-.badge.ok{color:var(--marca);border-color:var(--marca-bd);background:var(--marca-bg)}
+.badge.ok{color:var(--ok);border-color:var(--ok-bd);background:var(--ok-bg)}
 .badge.ruim{color:var(--dang);border-color:var(--dang-bd);background:var(--dang-bg)}
 .badge.warn{color:var(--warn);border-color:var(--warn-bd);background:var(--warn-bg)}
 .badge.neutro{color:var(--mut);border-color:var(--bd2);background:var(--surf3)}
 .d{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
-.d.ok{background:var(--marca)}
+.d.ok{background:var(--ok)}
 .d.off{background:var(--mut2)}
 .d.dang{background:var(--dang)}
 .d.warn{background:var(--warn)}
@@ -1056,14 +1116,14 @@ select:focus{outline:none;border-color:var(--marca);box-shadow:0 0 0 3px var(--m
 .rolo{overflow:auto;max-height:calc(100vh - 340px);min-height:220px}
 .rolo.curto{max-height:320px}
 table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
-th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
-  color:var(--mut2);font-weight:700;padding:0 16px;height:38px;white-space:nowrap;
+th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;
+  color:var(--mut2);font-weight:500;padding:0 16px;height:38px;white-space:nowrap;
   background:var(--surf2);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:3}
 td{padding:11px 16px;border-bottom:1px solid var(--bd);vertical-align:middle}
 tbody tr:hover td{background:var(--surf2)}
 tbody tr:last-child td{border-bottom:0}
 .vazio{padding:36px 16px;color:var(--mut);text-align:center}
-.nome{font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.nome{font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
 .meta{font-size:12px;color:var(--mut);margin-top:2px;font-weight:400}
 .meta i{font-style:normal;color:var(--mut2);margin:0 6px}
 tr.gh td{background:var(--surf3);border-bottom:1px solid var(--bd);cursor:pointer;
@@ -1081,8 +1141,8 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
   background:var(--surf3);padding:0;cursor:pointer;transition:.14s;display:block}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;
   background:var(--mut2);transition:.14s}
-.sw.on{background:var(--marca-bg);border-color:var(--marca-bd)}
-.sw.on::after{left:19px;background:var(--marca)}
+.sw.on{background:var(--ok-bg);border-color:var(--ok-bd)}
+.sw.on::after{left:19px;background:var(--ok)}
 .sw.off{background:var(--dang-bg);border-color:var(--dang-bd)}
 .sw.off::after{background:var(--dang)}
 /* sem bloqueio manual, mas a regra (operadores/autorizacao) impede de iniciar */
@@ -1101,7 +1161,7 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
   margin-bottom:20px;border-left:3px solid var(--marca);box-shadow:var(--sombra)}
 .faixa.alerta{border-left-color:var(--warn)}
 .faixa .txt{flex:1 1 320px}
-.faixa .tit{font-weight:700;margin-bottom:2px}
+.faixa .tit{font:400 20px/1.15 var(--f-display);margin-bottom:3px}
 
 /* ==========================================================================
    MODULO: Modal
@@ -1112,7 +1172,7 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
 .modal[hidden]{display:none}
 .modal-c{background:var(--surf);border:1px solid var(--bd2);border-radius:var(--r);
   padding:24px;max-width:470px;width:100%;box-shadow:var(--sombra-md),0 18px 50px rgba(0,0,0,.22)}
-.modal-c h3{margin:0 0 6px;font-size:16.5px;font-weight:700}
+.modal-c h3{margin:0 0 8px;font:400 25px/1.1 var(--f-display)}
 .modal-c p{margin:0 0 18px;color:var(--mut);font-size:13px}
 .modal-c p b{color:var(--fg)}
 .modal-c .linha{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
@@ -1120,7 +1180,7 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
   background:var(--surf2);color:var(--fg);font:inherit;margin-bottom:16px}
 .modal-c input:focus{outline:none;border-color:var(--marca);box-shadow:0 0 0 3px var(--marca-bg)}
 .modal-c .fim{display:flex;gap:8px;justify-content:flex-end}
-.codigo{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:16px;
+.codigo{font-family:var(--f-mono);font-size:16px;
   background:var(--surf2);border:1px solid var(--bd);border-radius:var(--r-sm);padding:14px;
   word-break:break-all;-webkit-user-select:all;user-select:all;margin-bottom:16px}
 .dados{border:1px solid var(--bd);border-radius:var(--r-sm);overflow:hidden;margin-bottom:16px}
@@ -1151,15 +1211,11 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
 <header class="cab">
   <div class="marca">
     <div class="logo">
-      <svg viewBox="0 0 178 178" aria-hidden="true">
-        <circle cx="89" cy="89" r="72.5" fill="none" stroke="currentColor" stroke-width="32"
-          stroke-dasharray="415 41" transform="rotate(-35 89 89)" style="color:var(--marca)"/>
-        <circle cx="135.5" cy="30.5" r="14" fill="var(--fg)"/>
-      </svg>
+      <svg viewBox="0 0 400 400" aria-hidden="true"><path d="M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252" fill="none" stroke="currentColor" stroke-width="28"/><rect x="346" y="120" width="28" height="28" fill="var(--marca)"/><g fill="none" stroke="currentColor" stroke-width="28"><path d="M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200"/><path d="M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200"/></g><polygon points="186,100 214,100 214,304 200,318 186,304" fill="currentColor"/><rect x="214" y="248" width="54" height="28" fill="var(--marca)"/></svg>
     </div>
     <div class="nomes">
       <div class="nome-sis">Tectop Suporte</div>
-      <div class="sub-sis">Painel TopDesk &middot; controle de acesso remoto</div>
+      <div class="sub-sis">Painel Shisha &middot; controle de acesso remoto</div>
     </div>
   </div>
   <div class="dir">
@@ -1235,7 +1291,7 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
         <path d="M10 3.5L5.5 8l4.5 4.5"/></svg> Voltar
     </button>
     <div class="cam">Tectop Suporte <span class="sep">&rsaquo;</span>
-      <b>Painel TopDesk</b> <span class="sep">&rsaquo;</span>
+      <b>Painel Shisha</b> <span class="sep">&rsaquo;</span>
       <span id="trilhaSec">Maquinas</span></div>
   </nav>
 
@@ -1311,7 +1367,7 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
     <div class="card-h">
       <div><div class="tit">Tokens de ativacao</div>
         <div class="desc">A pessoa abre <b><span id="urlAtivar"></span></b> na maquina,
-          cola o codigo e informa o <b>ID</b> que aparece na tela inicial do TopDesk.
+          cola o codigo e informa o <b>ID</b> que aparece na tela inicial do Shisha.
           Use <b>Copiar convite</b> para mandar as instrucoes prontas.
           Cada codigo vale para uma maquina e some depois de usado.</div></div>
       <div class="acoes"><span class="cnt" id="contaTk"></span>
@@ -1926,10 +1982,10 @@ async function copiar(txt){
   }catch(e){ return false; }
 }
 function textoConvite(codigo){
-  return 'Para liberar o TopDesk nesta maquina:'
+  return 'Para liberar o Shisha nesta maquina:'
     + '\\n\\n1) Abra no navegador: ' + location.origin + BASE + '/ativar'
     + '\\n2) Codigo de ativacao: ' + codigo
-    + '\\n3) Informe o ID que aparece na tela inicial do TopDesk'
+    + '\\n3) Informe o ID que aparece na tela inicial do Shisha'
     + '\\n   (numero de 9 digitos, embaixo de "ID")';
 }
 async function copiarConvite(codigo, botao){
@@ -1974,7 +2030,7 @@ function modalSessao(){
   const u = USUARIO || {};
   const linha = (r,v) => '<div><span>'+r+'</span><b>'+v+'</b></div>';
   abrirModal('<h3>Sessao</h3>'
-    + '<p>Voce entrou com a sua conta TecTop. O acesso depende da permissao Acesso Remoto no Chat.</p>'
+    + '<p>Voce entrou com a sua conta. O acesso depende da permissao Acesso Remoto.</p>'
     + '<div class="dados">'
     + linha('Nome', esc(u.nome||'--'))
     + linha('E-mail', esc(u.email||'--'))
@@ -2001,7 +2057,7 @@ async function alternar(id, dir, bloquear){
   buscar();
 }
 function licenciar(id, host){
-  modalPrazo('Liberar acesso', 'Por quanto tempo <b>'+esc(host||id)+'</b> pode usar o TopDesk?',
+  modalPrazo('Liberar acesso', 'Por quanto tempo <b>'+esc(host||id)+'</b> pode usar o Shisha?',
     false, async dias => {
       fecharModal();
       const j = await chamar('licenca', {id:id, dias:dias});
@@ -2022,7 +2078,7 @@ function novoToken(){
       if(!j){ fecharModal(); return; }
       abrirModal('<h3>Codigo gerado</h3>'
         + '<p>Vale '+j.dias+' dia(s) de uso. A pessoa abre <b>'+esc(location.origin+BASE)
-        + '/ativar</b> na maquina, cola o codigo e informa o ID que aparece na tela do TopDesk.</p>'
+        + '/ativar</b> na maquina, cola o codigo e informa o ID que aparece na tela do Shisha.</p>'
         + '<div class="codigo">'+esc(j.token)+'</div>'
         + '<div class="fim">'
         + '<button class="bt" data-acao="token-convite" data-token="'+esc(j.token)
@@ -2184,27 +2240,42 @@ buscar(); setInterval(buscar, 5000);
 
 ATIVAR = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ativar TopDesk</title><style>
-:root{--bg:#fff;--fg:#1a1a1a;--mut:#6b7280;--bd:#e5e7eb;--card:#f9fafb;--ok:#388a31;--dang:#b91c1c}
-@media(prefers-color-scheme:dark){:root{--bg:#15171a;--fg:#e8e8e8;--mut:#9aa0a6;--bd:#2c2f34;--card:#1c1f23;--ok:#45aa3d;--dang:#ef4444}}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-padding:24px;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.cx{width:100%;max-width:440px;border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:28px}
-h1{font-size:20px;margin:0 0 6px}p.sub{color:var(--mut);font-size:14px;margin:0 0 22px}
-label{display:block;font-size:13px;color:var(--mut);margin:14px 0 5px}
-input{width:100%;padding:11px 13px;border-radius:8px;border:1px solid var(--bd);
-background:var(--bg);color:var(--fg);font:inherit}
-input:focus{outline:2px solid var(--ok);outline-offset:1px}
-button{margin-top:20px;width:100%;padding:12px;border-radius:8px;border:0;background:var(--ok);
-color:#fff;font:inherit;font-weight:600;cursor:pointer}
+<title>Ativar Shisha</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='60' fill='%23202124'/%3E%3Cpath d='M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252' fill='none' stroke='%23F4F1EA' stroke-width='28'/%3E%3Crect x='346' y='120' width='28' height='28' fill='%23F07848'/%3E%3Cg fill='none' stroke='%23F4F1EA' stroke-width='28'%3E%3Cpath d='M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200'/%3E%3Cpath d='M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200'/%3E%3C/g%3E%3Cpolygon points='186,100 214,100 214,304 200,318 186,304' fill='%23F4F1EA'/%3E%3Crect x='214' y='248' width='54' height='28' fill='%23F07848'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#202124">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F4F1EA;--card:#FBF9F4;--fg:#202124;--mut:rgba(32,33,36,.66);
+--bd:rgba(32,33,36,.16);--bd2:rgba(32,33,36,.4);--ac:#F07848;--ok:#3F7D4E;--dang:#B83A2E;--dang-bg:rgba(184,58,46,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#202124;--card:#26272A;--fg:#F4F1EA;
+--mut:rgba(244,241,234,.66);--bd:rgba(244,241,234,.14);--bd2:rgba(244,241,234,.38);--ok:#7DBE8C;--dang:#F0786C;--dang-bg:rgba(240,120,108,.12)}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+background:var(--bg);color:var(--fg);font:14px/1.6 "JetBrains Mono","Courier New",monospace;-webkit-font-smoothing:antialiased}
+.selo{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:11px;font-weight:500;
+letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.selo svg{width:30px;height:30px;color:var(--fg);flex:none}
+h1{margin:0 0 6px;font:400 34px/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--ac)}
+.cx{width:100%;max-width:460px;border:1px solid var(--bd);border-top:3px solid var(--ac);background:var(--card);padding:30px}
+p.sub{color:var(--mut);font-size:13px;margin:0 0 22px}
+label{display:block;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+input{width:100%;padding:11px 13px;border:1px solid var(--bd2);background:var(--bg);color:var(--fg);font:inherit}
+input:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:var(--ac)}
+button{margin-top:22px;width:100%;padding:13px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);
+font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.2s}
+button:hover{background:var(--ac);border-color:var(--ac);color:#202124}
 button:disabled{opacity:.6;cursor:default}
-.msg{margin-top:18px;padding:12px 14px;border-radius:8px;font-size:14px;display:none}
-.msg.ok{display:block;border:1px solid var(--ok);color:var(--ok)}
-.msg.erro{display:block;border:1px solid var(--dang);color:var(--dang)}
-.dica{margin-top:18px;font-size:13px;color:var(--mut);border-top:1px solid var(--bd);padding-top:14px}
+button:disabled:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.msg{margin-top:18px;padding:12px 14px;font-size:13px;display:none}
+.msg.ok{display:block;border:1px solid var(--ok);border-left-width:3px;color:var(--ok)}
+.msg.erro{display:block;border:1px solid var(--dang);border-left-width:3px;color:var(--dang)}
+.dica{margin-top:20px;font-size:12px;color:var(--mut);border-top:1px solid var(--bd);padding-top:14px}
 </style></head><body>
 <div class="cx">
-  <h1>Ativar TopDesk</h1>
+  <div class="selo"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252" fill="none" stroke="currentColor" stroke-width="28"/><rect x="346" y="120" width="28" height="28" fill="var(--ac)"/><g fill="none" stroke="currentColor" stroke-width="28"><path d="M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200"/><path d="M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200"/></g><polygon points="186,100 214,100 214,304 200,318 186,304" fill="currentColor"/><rect x="214" y="248" width="54" height="28" fill="var(--ac)"/></svg><span>PPCF &middot; Shisha</span></div>
+  <h1>Ativar <em>Shisha</em></h1>
   <p class="sub">Informe o codigo que voce recebeu e o ID da maquina.</p>
   <label for="tk">Codigo de ativacao</label>
   <input id="tk" autocomplete="off" spellcheck="false" placeholder="cole o codigo aqui">
@@ -2212,7 +2283,7 @@ button:disabled{opacity:.6;cursor:default}
   <input id="id" autocomplete="off" inputmode="numeric" placeholder="ex.: 244 744 474">
   <button id="bt">Ativar</button>
   <div id="msg" class="msg"></div>
-  <div class="dica">O ID aparece na tela inicial do TopDesk, abaixo do nome da maquina.
+  <div class="dica">O ID aparece na tela inicial do Shisha, abaixo do nome da maquina.
   Espacos podem ser digitados, sao ignorados.</div>
 </div>
 <script>
@@ -2661,8 +2732,8 @@ def main():
     if n:
         print(f"Estrategia global mudou: {n} maquina(s) vao receber no proximo heartbeat.")
     srv = ThreadingHTTPServer((BIND, PORTA), Handler)
-    print(f"Painel TopDesk (com controle) em http://{BIND}:{PORTA}/")
-    print("Login do painel: conta TecTop + permissao '" + ABA_PERMISSAO + "' "
+    print(f"Painel Shisha (com controle) em http://{BIND}:{PORTA}/")
+    print("Login do painel: conta Supabase + permissao '" + ABA_PERMISSAO + "' "
           + ("(Supabase configurado)" if SUPABASE_URL and SUPABASE_KEY else "(SEM supabase.json: ninguem entra)"))
     print(f"Banco: {DB}")
     print("Clientes: POST /api/audit/conn e /api/heartbeat (sem token).")
