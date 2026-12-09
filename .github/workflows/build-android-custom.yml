@@ -166,14 +166,14 @@ jobs:
           flutter build apk --release --target-platform ${{ matrix.job.plat }} --split-per-abi
           popd
           mv ./flutter/build/app/outputs/flutter-apk/${{ matrix.job.apk }} \
-             ./${APP_NAME}-${VERSION}-${{ matrix.job.arch }}.apk
-          ls -l ./${APP_NAME}-${VERSION}-${{ matrix.job.arch }}.apk
+             ./${APP_NAME}-${VERSION}-b${{ github.run_number }}-${{ matrix.job.arch }}.apk
+          ls -l ./${APP_NAME}-${VERSION}-b${{ github.run_number }}-${{ matrix.job.arch }}.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: ${{ env.APP_NAME }}-${{ env.VERSION }}-android-${{ matrix.job.arch }}
-          path: ${{ env.APP_NAME }}-${{ env.VERSION }}-${{ matrix.job.arch }}.apk
+          path: ${{ env.APP_NAME }}-${{ env.VERSION }}-b${{ github.run_number }}-${{ matrix.job.arch }}.apk
 
       # Para assinar com chave propria, crie os segredos no repositorio e
       # descomente. Sem isto, o APK sai com a chave de debug.
