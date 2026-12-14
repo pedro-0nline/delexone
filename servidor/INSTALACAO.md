@@ -79,7 +79,15 @@ nano .env
 - `PAINEL_SUPABASE_URL` e `PAINEL_SUPABASE_KEY`: do seu projeto Supabase
   (chave `anon`).
 
-## 6. Subir
+## 6. Permissões no Supabase
+
+No Supabase do DelexOne, abra **SQL Editor**, cole o conteúdo de
+[supabase.sql](supabase.sql) e clique em **Run**. Isso cria a função
+`atd_tem`, que o painel usa para checar a permissão `acesso_remoto`. Depois
+crie os usuários em **Authentication → Users** e libere cada um com o
+`insert` que está no fim do arquivo.
+
+## 7. Subir
 
 ```bash
 docker compose up -d
@@ -93,7 +101,7 @@ Confira:
 - `https://delexone.delexinformatica.com/` deve abrir o login do painel;
 - no app DelexOne, o ID aparece e o status fica "Pronto".
 
-## 7. Atualizar
+## 8. Atualizar
 
 ```bash
 cd /opt/delexone && sudo git pull

@@ -297,7 +297,7 @@ def entrar_tectop(email, senha):
     except (urllib.error.URLError, TimeoutError, OSError):
         return False, "Sem conexao com o servidor de login. Tente de novo."
     if st2 != 200:
-        return False, "A permissao Acesso Remoto ainda nao existe no Chat. Avise a TI."
+        return False, "A permissao Acesso Remoto ainda nao foi criada no Supabase (servidor/supabase.sql)."
     if pode is not True:
         return False, "Sua conta nao tem a permissao Acesso Remoto. Peca a um administrador."
     return True, str(nome)
