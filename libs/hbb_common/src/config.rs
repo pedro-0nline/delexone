@@ -139,7 +139,7 @@ const CHARS: &[char] = &[
 ];
 
 pub const RENDEZVOUS_SERVERS: &[&str] = &["delexone.delexinformatica.com"];
-pub const RS_PUB_KEY: &str = "mC2O7iA4fjLyzXjsnafXYYMdpHwb9fS24Steqoqj0pE=";
+pub const RS_PUB_KEY: &str = "zca1CRi8dtCcdNWvDWgoo21Otw/ESj0DvfSZEWaaUdA=";
 // O servidor fica atras de um tunel da Cloudflare (sem portas abertas): o
 // cliente fala com o hbbs/hbbr por WebSocket seguro em
 // wss://<dominio>/ws/id e /ws/relay, e com o painel por HTTPS.
