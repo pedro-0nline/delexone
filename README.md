@@ -22,6 +22,11 @@ O que muda em relação ao RustDesk:
 O README original do RustDesk está em
 [docs/README-RUSTDESK.md](docs/README-RUSTDESK.md).
 
+## Servidor
+
+Docker (hbbs, hbbr, painel e túnel da Cloudflare) em [servidor/](servidor/).
+Veja [servidor/INSTALACAO.md](servidor/INSTALACAO.md).
+
 ## Como é compilado
 
 Todos os instaladores são compilados pelo GitHub Actions a partir deste

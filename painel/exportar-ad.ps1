@@ -8,7 +8,7 @@
     Rode com um usuario que consiga ler o AD (qualquer usuario do dominio serve).
 
     USO
-        .\exportar-ad.ps1 -Painel "https://shisha.pedropaulocf.com" -Token "SEU_TOKEN"
+        .\exportar-ad.ps1 -Painel "https://delexone.delexinformatica.com" -Token "SEU_TOKEN"
 
         Para outro dominio, rode de uma maquina daquele dominio, ou informe:
         .\exportar-ad.ps1 -Painel ... -Token ... -Dominio "cei.local" -Raiz "DC=cei,DC=local"

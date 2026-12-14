@@ -68,3 +68,5 @@ painel/*.db
 
 # Configuracao local do painel (cada servidor tem a sua)
 painel/supabase.json
+servidor/data/
+servidor/.env

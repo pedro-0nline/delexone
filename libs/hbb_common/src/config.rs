@@ -88,6 +88,8 @@ lazy_static::lazy_static! {
             RENDEZVOUS_SERVERS[0].to_owned(),
         ),
         (keys::OPTION_KEY.to_owned(), RS_PUB_KEY.to_owned()),
+        (keys::OPTION_API_SERVER.to_owned(), API_SERVER.to_owned()),
+        (keys::OPTION_ALLOW_WEBSOCKET.to_owned(), "Y".to_owned()),
     ]));
     pub static ref OVERWRITE_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref DEFAULT_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
@@ -136,8 +138,12 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RENDEZVOUS_SERVERS: &[&str] = &["shisha.pedropaulocf.com"];
-pub const RS_PUB_KEY: &str = "X8CCkiw+Ph499mCaREz4v8pvoGYCWomiYn3ki2flS+4=";
+pub const RENDEZVOUS_SERVERS: &[&str] = &["delexone.delexinformatica.com"];
+pub const RS_PUB_KEY: &str = "mC2O7iA4fjLyzXjsnafXYYMdpHwb9fS24Steqoqj0pE=";
+// O servidor fica atras de um tunel da Cloudflare (sem portas abertas): o
+// cliente fala com o hbbs/hbbr por WebSocket seguro em
+// wss://<dominio>/ws/id e /ws/relay, e com o painel por HTTPS.
+pub const API_SERVER: &str = "https://delexone.delexinformatica.com";
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
 pub const RELAY_PORT: i32 = 21117;
