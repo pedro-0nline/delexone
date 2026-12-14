@@ -240,8 +240,14 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           border: InputBorder.none,
                           contentPadding: EdgeInsets.only(top: 10, bottom: 10),
                         ),
+                        // ID no verde da marca: e o dado que o cliente dita
+                        // para o suporte, entao precisa saltar aos olhos.
                         style: TextStyle(
                           fontSize: 22,
+                          fontWeight: FontWeight.w600,
+                          color: MyTheme.currentThemeMode() == ThemeMode.dark
+                              ? MyTheme.accent
+                              : MyTheme.idColor,
                         ),
                       ).workaroundFreezeLinuxMint(),
                     ),

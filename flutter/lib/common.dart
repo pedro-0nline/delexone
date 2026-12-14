@@ -183,7 +183,7 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
   );
 
   static final dark = ColorThemeExtension(
-    border: Color(0xFF555555),
+    border: Color(0xFF2A322E),
     border2: Color(0xFFE5E5E5),
     border3: Colors.white24,
     highlight: Color(0xFF2A322E),
@@ -491,7 +491,7 @@ class MyTheme {
   static ThemeData darkTheme = ThemeData(
     useMaterial3: false,
     brightness: Brightness.dark,
-    hoverColor: Color(0xFF323337),
+    hoverColor: Color(0xFF1D2321),
     scaffoldBackgroundColor: graphite,
     dialogBackgroundColor: graphite,
     appBarTheme: AppBarTheme(
@@ -4011,7 +4011,8 @@ bool get isCustomClient {
 }
 
 get defaultOptionLang => isCustomClient ? 'default' : '';
-get defaultOptionTheme => isCustomClient ? 'system' : '';
+// DelexOne: o padrao e escuro, entao "sistema" precisa ficar gravado explicitamente.
+get defaultOptionTheme => 'system';
 get defaultOptionYes => isCustomClient ? 'Y' : '';
 get defaultOptionNo => isCustomClient ? 'N' : '';
 get defaultOptionWhitelist => isCustomClient ? ',' : '';
