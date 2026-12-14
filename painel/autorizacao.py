@@ -239,7 +239,7 @@ def resgatar(con, tk, dispositivo):
         return False, "Token invalido, ja utilizado ou fora do prazo."
     d = con.execute("SELECT id FROM dispositivo WHERE id=?", (dispositivo,)).fetchone()
     if not d:
-        return False, ("Nao encontrei essa maquina. Abra o Shisha nela, confira o ID"
+        return False, ("Nao encontrei essa maquina. Abra o DelexOne nela, confira o ID"
                        " e tente de novo em alguns instantes.")
     expira = (datetime.now(timezone.utc) + timedelta(days=int(r["dias"]))).isoformat(timespec="seconds")
     con.execute("UPDATE dispositivo SET licenca_token=?, licenca_expira=? WHERE id=?",

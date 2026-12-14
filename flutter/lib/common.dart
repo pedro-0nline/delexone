@@ -169,10 +169,10 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
   final Color? divider;
 
   static final light = ColorThemeExtension(
-    border: Color(0xFFD9D3C6),
-    border2: Color(0xFFC9C2B3),
+    border: Color(0xFFD3DAD6),
+    border2: Color(0xFFC2CAC5),
     border3: Colors.black26,
-    highlight: Color(0xFFE9E4D9),
+    highlight: Color(0xFFE2E8E4),
     drag_indicator: Colors.grey[800],
     shadow: Colors.black,
     errorBannerBg: Color(0xFFFDEEEB),
@@ -186,7 +186,7 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
     border: Color(0xFF555555),
     border2: Color(0xFFE5E5E5),
     border3: Colors.white24,
-    highlight: Color(0xFF3A3B3F),
+    highlight: Color(0xFF2A322E),
     drag_indicator: Colors.grey,
     shadow: Colors.grey,
     errorBannerBg: Color(0xFF470F2D),
@@ -250,30 +250,30 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
 class MyTheme {
   MyTheme._();
 
-  // Identidade PPCF ("papel tecnico", Paleta 03): branco quente #F4F1EA,
-  // grafite #202124 e um unico acento laranja #F07848 - os mesmos tokens do
-  // portfolio. Texto sobre o laranja vai em grafite (contraste ~6:1), nunca
-  // em branco.
-  static const Color paper = Color(0xFFF4F1EA);
-  static const Color paperSurface = Color(0xFFFBF9F4);
-  static const Color graphite = Color(0xFF202124);
-  static const Color graphiteSurface = Color(0xFF26272A);
-  static const Color graphiteRaised = Color(0xFF2B2C30);
-  static const Color grayBg = Color(0xFFF1EDE4);
-  static const Color accent = Color(0xFFF07848);
-  static const Color accent50 = Color(0x77F07848);
-  static const Color accent80 = Color(0xAAF07848);
-  static const Color canvasColor = Color(0xFF1B1C1E);
-  static const Color border = Color(0xFFD9D3C6);
-  static const Color idColor = Color(0xFFF07848);
+  // Identidade DelexOne: fundo quase preto #0F1312, branco #F2F4F3 e um
+  // unico acento verde #39E15A. Texto sobre o verde vai em escuro (contraste
+  // alto), nunca em branco. O ID usa um verde mais fechado para ser legivel
+  // no tema claro.
+  static const Color paper = Color(0xFFEEF2F0);
+  static const Color paperSurface = Color(0xFFF8FAF9);
+  static const Color graphite = Color(0xFF0F1312);
+  static const Color graphiteSurface = Color(0xFF161B19);
+  static const Color graphiteRaised = Color(0xFF1D2321);
+  static const Color grayBg = Color(0xFFE9EEEB);
+  static const Color accent = Color(0xFF39E15A);
+  static const Color accent50 = Color(0x7739E15A);
+  static const Color accent80 = Color(0xAA39E15A);
+  static const Color canvasColor = Color(0xFF0B0E0D);
+  static const Color border = Color(0xFFD3DAD6);
+  static const Color idColor = Color(0xFF1FA83F);
   static const Color darkGray = Color.fromARGB(255, 148, 148, 148);
-  static const Color cmIdColor = Color(0xFFD9622F);
+  static const Color cmIdColor = Color(0xFF1FA83F);
   static const Color dark = graphite;
-  static const Color button = Color(0xFFF07848);
-  static const Color hoverBorder = Color(0xFF9C978C);
+  static const Color button = Color(0xFF39E15A);
+  static const Color hoverBorder = Color(0xFF8E9792);
   // "primary" e o que o Material usa em estados selecionados (switch, radio,
   // checkbox, foco): o proprio acento da marca.
-  static const Color primary = Color(0xFFF07848);
+  static const Color primary = Color(0xFF39E15A);
 
   // ListTile
   static const ListTileThemeData listTileTheme = ListTileThemeData(
@@ -387,7 +387,7 @@ class MyTheme {
     // https://stackoverflow.com/questions/77537315/after-upgrading-to-flutter-3-16-the-app-bar-background-color-button-size-and
     useMaterial3: false,
     brightness: Brightness.light,
-    hoverColor: Color(0xFFE9E4D9),
+    hoverColor: Color(0xFFE2E8E4),
     scaffoldBackgroundColor: paperSurface,
     dialogBackgroundColor: paperSurface,
     appBarTheme: AppBarTheme(
@@ -422,7 +422,7 @@ class MyTheme {
             TextStyle(fontSize: 14, color: graphite, height: 1.25),
         labelLarge: TextStyle(fontSize: 16.0, color: MyTheme.accent80)),
     cardColor: grayBg,
-    hintColor: Color(0xFF9C978C),
+    hintColor: Color(0xFF8E9792),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     tabBarTheme: const TabBarTheme(
       labelColor: graphite,
@@ -454,7 +454,7 @@ class MyTheme {
       style: OutlinedButton.styleFrom(
         backgroundColor: grayBg,
         foregroundColor: graphite,
-        side: BorderSide(color: Color(0x42202124), width: 1),
+        side: BorderSide(color: Color(0x420F1312), width: 1),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(4.0),
         ),

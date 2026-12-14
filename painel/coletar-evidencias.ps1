@@ -102,7 +102,7 @@ $raizes += 'C:\Windows\SysWOW64\config\systemprofile\AppData\Roaming'
 $destApp = Join-Path $dest '01-topdesk'
 New-Item -ItemType Directory -Path $destApp -Force | Out-Null
 foreach ($r in $raizes) {
-    foreach ($app in @('Shisha', 'Pedesk', 'TopDesk', 'RustDesk')) {
+    foreach ($app in @('DelexOne', 'Shisha', 'Pedesk', 'TopDesk', 'RustDesk')) {
         $origem = Join-Path $r $app
         if (-not (Test-Path $origem -ErrorAction SilentlyContinue)) { continue }
         $rotulo = ($origem -replace '[:\\]', '_')
@@ -116,12 +116,12 @@ foreach ($r in $raizes) {
 }
 
 # servico e processos do TopDesk
-Get-Service | Where-Object { $_.Name -match 'shisha|pedesk|topdesk|rustdesk' } |
+Get-Service | Where-Object { $_.Name -match 'delexone|shisha|pedesk|topdesk|rustdesk' } |
     Select-Object Name, DisplayName, Status, StartType |
     Format-List | Out-String | Out-File (Join-Path $dest '01-servico.txt') -Encoding utf8
 
 Get-CimInstance Win32_Process |
-    Where-Object { $_.Name -match 'shisha|pedesk|topdesk|rustdesk' } |
+    Where-Object { $_.Name -match 'delexone|shisha|pedesk|topdesk|rustdesk' } |
     Select-Object ProcessId, Name, CreationDate, CommandLine |
     Format-List | Out-String -Width 500 |
     Out-File (Join-Path $dest '01-processos.txt') -Encoding utf8

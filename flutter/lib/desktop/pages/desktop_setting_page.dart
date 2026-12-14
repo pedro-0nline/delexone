@@ -2499,7 +2499,7 @@ class _AboutState extends State<_About> {
                           // Purslane fica: o original mostrava o copyright e
                           // e a forma honesta de apresentar um fork.
                           Text(
-                            'Shisha © ${DateTime.now().year} $kTopDeskEmpresa',
+                            'DelexOne © ${DateTime.now().year} $kTopDeskEmpresa',
                             style: const TextStyle(
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white),

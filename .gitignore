@@ -65,3 +65,6 @@ flutter/web/
 !logo/*.ico
 painel/__pycache__/
 painel/*.db
+
+# Configuracao local do painel (cada servidor tem a sua)
+painel/supabase.json

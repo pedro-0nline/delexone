@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "PPCF" "\0"
-            VALUE "FileDescription", "Shisha" "\0"
+            VALUE "FileDescription", "DelexOne" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "Shisha" "\0"
+            VALUE "InternalName", "DelexOne" "\0"
             VALUE "LegalCopyright", "Copyright © 2026 PPCF. Todos os direitos reservados." "\0"
-            VALUE "OriginalFilename", "Shisha.exe" "\0"
-            VALUE "ProductName", "Shisha" "\0"
+            VALUE "OriginalFilename", "DelexOne.exe" "\0"
+            VALUE "ProductName", "DelexOne" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

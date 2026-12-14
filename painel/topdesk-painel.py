@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Painel Shisha (antigo TopDesk) - ver quem esta conectado a quem, derrubar sessoes e suspender
+Painel DelexOne - ver quem esta conectado a quem, derrubar sessoes e suspender
 maquinas. Sem RustDesk Server Pro.
 
 COMO FUNCIONA
@@ -154,31 +154,31 @@ def de_proxy_confiavel(ip):
 PAGINA_HTTPS = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Use HTTPS</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='60' fill='%23202124'/%3E%3Cpath d='M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252' fill='none' stroke='%23F4F1EA' stroke-width='28'/%3E%3Crect x='346' y='120' width='28' height='28' fill='%23F07848'/%3E%3Cg fill='none' stroke='%23F4F1EA' stroke-width='28'%3E%3Cpath d='M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200'/%3E%3Cpath d='M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200'/%3E%3C/g%3E%3Cpolygon points='186,100 214,100 214,304 200,318 186,304' fill='%23F4F1EA'/%3E%3Crect x='214' y='248' width='54' height='28' fill='%23F07848'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#202124">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='88' fill='%230F1312'/%3E%3Cg transform='translate(60 64) scale(.7)'%3E%3Crect x='40' y='62' width='320' height='220' rx='30' fill='none' stroke='%23F2F4F3' stroke-width='26'/%3E%3Cpath d='M200 282V330M128 340H272' stroke='%23F2F4F3' stroke-width='26' stroke-linecap='round' fill='none'/%3E%3Cpath d='M141.3 159.5A60 60 0 0 1 255.6 149.5' fill='none' stroke='%2339E15A' stroke-width='22' stroke-linecap='round'/%3E%3Cpolygon points='277.9,140.5 266.9,177.3 233.4,158.5' fill='%2339E15A'/%3E%3Cpath d='M258.7 184.5A60 60 0 0 1 144.4 194.5' fill='none' stroke='%2339E15A' stroke-width='22' stroke-linecap='round'/%3E%3Cpolygon points='122.1,203.5 133.1,166.7 166.6,185.5' fill='%2339E15A'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0F1312">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#F4F1EA;--card:#FBF9F4;--fg:#202124;--mut:rgba(32,33,36,.66);
---bd:rgba(32,33,36,.16);--bd2:rgba(32,33,36,.4);--ac:#F07848;--ok:#3F7D4E;--dang:#B83A2E;--dang-bg:rgba(184,58,46,.08)}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#202124;--card:#26272A;--fg:#F4F1EA;
---mut:rgba(244,241,234,.66);--bd:rgba(244,241,234,.14);--bd2:rgba(244,241,234,.38);--ok:#7DBE8C;--dang:#F0786C;--dang-bg:rgba(240,120,108,.12)}}
+:root{color-scheme:light;--bg:#EEF2F0;--card:#F8FAF9;--fg:#0F1312;--mut:rgba(15,19,18,.66);
+--bd:rgba(15,19,18,.16);--bd2:rgba(15,19,18,.4);--ac:#39E15A;--ok:#3F7D4E;--dang:#B83A2E;--dang-bg:rgba(184,58,46,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0F1312;--card:#161B19;--fg:#EEF2F0;
+--mut:rgba(242,244,243,.66);--bd:rgba(242,244,243,.14);--bd2:rgba(242,244,243,.38);--ok:#7DBE8C;--dang:#F0786C;--dang-bg:rgba(240,120,108,.12)}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
 background:var(--bg);color:var(--fg);font:14px/1.6 "JetBrains Mono","Courier New",monospace;-webkit-font-smoothing:antialiased}
 .selo{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:11px;font-weight:500;
 letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .selo svg{width:30px;height:30px;color:var(--fg);flex:none}
-h1{margin:0 0 6px;font:400 34px/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+h1{margin:0 0 6px;font:800 italic 32px/1.1 "Montserrat",Arial,sans-serif;letter-spacing:-.01em}
 h1 em{font-style:italic;color:var(--ac)}
 .cx{max-width:520px;background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--ac);padding:30px}
 p{margin:0 0 14px;color:var(--mut)}
 a{display:inline-block;margin-top:6px;padding:12px 20px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);
 font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:.2s}
-a:hover{background:var(--ac);border-color:var(--ac);color:#202124}
+a:hover{background:var(--ac);border-color:var(--ac);color:#0F1312}
 code{background:var(--bg);border:1px solid var(--bd);padding:2px 6px;font-size:12.5px}
 </style></head><body><div class="cx">
-<div class="selo"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252" fill="none" stroke="currentColor" stroke-width="28"/><rect x="346" y="120" width="28" height="28" fill="var(--ac)"/><g fill="none" stroke="currentColor" stroke-width="28"><path d="M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200"/><path d="M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200"/></g><polygon points="186,100 214,100 214,304 200,318 186,304" fill="currentColor"/><rect x="214" y="248" width="54" height="28" fill="var(--ac)"/></svg><span>PPCF &middot; Shisha</span></div>
+<div class="selo"><svg viewBox="0 0 400 400" aria-hidden="true"><rect x="40" y="62" width="320" height="220" rx="30" fill="none" stroke="currentColor" stroke-width="26"/><path d="M200 282V330M128 340H272" stroke="currentColor" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M141.3 159.5A60 60 0 0 1 255.6 149.5" fill="none" stroke="#39E15A" stroke-width="22" stroke-linecap="round"/><polygon points="277.9,140.5 266.9,177.3 233.4,158.5" fill="#39E15A"/><path d="M258.7 184.5A60 60 0 0 1 144.4 194.5" fill="none" stroke="#39E15A" stroke-width="22" stroke-linecap="round"/><polygon points="122.1,203.5 133.1,166.7 166.6,185.5" fill="#39E15A"/></svg><span>DelexOne</span></div>
 <h1>Este endereco exige HTTPS</h1>
 <p>Voce chegou por HTTP. O painel e a ativacao so respondem por conexao segura.</p>
 <p>Abra <code>{{URL}}</code></p>
@@ -739,23 +739,23 @@ def consultar():
 PAGINA_LOGIN = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Painel Shisha - Entrar</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='60' fill='%23202124'/%3E%3Cpath d='M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252' fill='none' stroke='%23F4F1EA' stroke-width='28'/%3E%3Crect x='346' y='120' width='28' height='28' fill='%23F07848'/%3E%3Cg fill='none' stroke='%23F4F1EA' stroke-width='28'%3E%3Cpath d='M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200'/%3E%3Cpath d='M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200'/%3E%3C/g%3E%3Cpolygon points='186,100 214,100 214,304 200,318 186,304' fill='%23F4F1EA'/%3E%3Crect x='214' y='248' width='54' height='28' fill='%23F07848'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#202124">
+<title>Painel DelexOne - Entrar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='88' fill='%230F1312'/%3E%3Cg transform='translate(60 64) scale(.7)'%3E%3Crect x='40' y='62' width='320' height='220' rx='30' fill='none' stroke='%23F2F4F3' stroke-width='26'/%3E%3Cpath d='M200 282V330M128 340H272' stroke='%23F2F4F3' stroke-width='26' stroke-linecap='round' fill='none'/%3E%3Cpath d='M141.3 159.5A60 60 0 0 1 255.6 149.5' fill='none' stroke='%2339E15A' stroke-width='22' stroke-linecap='round'/%3E%3Cpolygon points='277.9,140.5 266.9,177.3 233.4,158.5' fill='%2339E15A'/%3E%3Cpath d='M258.7 184.5A60 60 0 0 1 144.4 194.5' fill='none' stroke='%2339E15A' stroke-width='22' stroke-linecap='round'/%3E%3Cpolygon points='122.1,203.5 133.1,166.7 166.6,185.5' fill='%2339E15A'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0F1312">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#F4F1EA;--card:#FBF9F4;--fg:#202124;--mut:rgba(32,33,36,.66);
---bd:rgba(32,33,36,.16);--bd2:rgba(32,33,36,.4);--ac:#F07848;--ok:#3F7D4E;--dang:#B83A2E;--dang-bg:rgba(184,58,46,.08)}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#202124;--card:#26272A;--fg:#F4F1EA;
---mut:rgba(244,241,234,.66);--bd:rgba(244,241,234,.14);--bd2:rgba(244,241,234,.38);--ok:#7DBE8C;--dang:#F0786C;--dang-bg:rgba(240,120,108,.12)}}
+:root{color-scheme:light;--bg:#EEF2F0;--card:#F8FAF9;--fg:#0F1312;--mut:rgba(15,19,18,.66);
+--bd:rgba(15,19,18,.16);--bd2:rgba(15,19,18,.4);--ac:#39E15A;--ok:#3F7D4E;--dang:#B83A2E;--dang-bg:rgba(184,58,46,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0F1312;--card:#161B19;--fg:#EEF2F0;
+--mut:rgba(242,244,243,.66);--bd:rgba(242,244,243,.14);--bd2:rgba(242,244,243,.38);--ok:#7DBE8C;--dang:#F0786C;--dang-bg:rgba(240,120,108,.12)}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
 background:var(--bg);color:var(--fg);font:14px/1.6 "JetBrains Mono","Courier New",monospace;-webkit-font-smoothing:antialiased}
 .selo{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:11px;font-weight:500;
 letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .selo svg{width:30px;height:30px;color:var(--fg);flex:none}
-h1{margin:0 0 6px;font:400 34px/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+h1{margin:0 0 6px;font:800 italic 32px/1.1 "Montserrat",Arial,sans-serif;letter-spacing:-.01em}
 h1 em{font-style:italic;color:var(--ac)}
 form{width:100%;max-width:400px;background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--ac);padding:30px}
 p{margin:0 0 20px;color:var(--mut);font-size:13px}
@@ -764,13 +764,13 @@ input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--
 input:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:var(--ac)}
 button{margin-top:22px;width:100%;padding:13px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);
 font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.2s}
-button:hover{background:var(--ac);border-color:var(--ac);color:#202124}
+button:hover{background:var(--ac);border-color:var(--ac);color:#0F1312}
 .erro{margin:0 0 6px;padding:9px 12px;border-left:3px solid var(--dang);background:var(--dang-bg);color:var(--dang);font-size:13px}
 .rodape{margin:18px 0 0;font-size:11.5px;color:var(--mut);border-top:1px solid var(--bd);padding-top:14px}
 </style></head><body>
 <form method="post" action="entrar">
-  <div class="selo"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252" fill="none" stroke="currentColor" stroke-width="28"/><rect x="346" y="120" width="28" height="28" fill="var(--ac)"/><g fill="none" stroke="currentColor" stroke-width="28"><path d="M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200"/><path d="M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200"/></g><polygon points="186,100 214,100 214,304 200,318 186,304" fill="currentColor"/><rect x="214" y="248" width="54" height="28" fill="var(--ac)"/></svg><span>PPCF &middot; Shisha</span></div>
-  <h1>Painel <em>Shisha</em></h1>
+  <div class="selo"><svg viewBox="0 0 400 400" aria-hidden="true"><rect x="40" y="62" width="320" height="220" rx="30" fill="none" stroke="currentColor" stroke-width="26"/><path d="M200 282V330M128 340H272" stroke="currentColor" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M141.3 159.5A60 60 0 0 1 255.6 149.5" fill="none" stroke="#39E15A" stroke-width="22" stroke-linecap="round"/><polygon points="277.9,140.5 266.9,177.3 233.4,158.5" fill="#39E15A"/><path d="M258.7 184.5A60 60 0 0 1 144.4 194.5" fill="none" stroke="#39E15A" stroke-width="22" stroke-linecap="round"/><polygon points="122.1,203.5 133.1,166.7 166.6,185.5" fill="#39E15A"/></svg><span>DelexOne</span></div>
+  <h1>Painel <em>DelexOne</em></h1>
   <p>Entre com a sua conta de acesso.</p>
   {{ERRO}}
   <label for="email">E-mail</label>
@@ -786,40 +786,40 @@ button:hover{background:var(--ac);border-color:var(--ac);color:#202124}
 
 PAGINA = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Painel PPCF Shisha</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='60' fill='%23202124'/%3E%3Cpath d='M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252' fill='none' stroke='%23F4F1EA' stroke-width='28'/%3E%3Crect x='346' y='120' width='28' height='28' fill='%23F07848'/%3E%3Cg fill='none' stroke='%23F4F1EA' stroke-width='28'%3E%3Cpath d='M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200'/%3E%3Cpath d='M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200'/%3E%3C/g%3E%3Cpolygon points='186,100 214,100 214,304 200,318 186,304' fill='%23F4F1EA'/%3E%3Crect x='214' y='248' width='54' height='28' fill='%23F07848'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#202124">
+<title>Painel DelexOne</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='88' fill='%230F1312'/%3E%3Cg transform='translate(60 64) scale(.7)'%3E%3Crect x='40' y='62' width='320' height='220' rx='30' fill='none' stroke='%23F2F4F3' stroke-width='26'/%3E%3Cpath d='M200 282V330M128 340H272' stroke='%23F2F4F3' stroke-width='26' stroke-linecap='round' fill='none'/%3E%3Cpath d='M141.3 159.5A60 60 0 0 1 255.6 149.5' fill='none' stroke='%2339E15A' stroke-width='22' stroke-linecap='round'/%3E%3Cpolygon points='277.9,140.5 266.9,177.3 233.4,158.5' fill='%2339E15A'/%3E%3Cpath d='M258.7 184.5A60 60 0 0 1 144.4 194.5' fill='none' stroke='%2339E15A' stroke-width='22' stroke-linecap='round'/%3E%3Cpolygon points='122.1,203.5 133.1,166.7 166.6,185.5' fill='%2339E15A'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0F1312">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   TOKENS  -  identidade PPCF ("papel tecnico", Paleta 03)
-   Branco quente #F4F1EA + grafite #202124 + um unico acento laranja #F07848,
-   tirados do kit de identidade do portfolio. Verde/vermelho/ambar ficam so
+   TOKENS  -  identidade DelexOne
+   Fundo quase preto #0F1312 + branco #F2F4F3 + um unico acento verde #39E15A,
+   tirados do kit de identidade da marca. Titulos em Montserrat. Verde/vermelho/ambar ficam so
    como cores de ESTADO (online, bloqueado, alerta), dessaturados para
-   conversar com o papel - nunca como decoracao.
+   conversar com a marca - nunca como decoracao.
    ========================================================================== */
 :root{
   color-scheme:light;
-  --bg:#F4F1EA;
-  --surf:#FBF9F4;
-  --surf2:#F1EDE4;
-  --surf3:#E9E4D9;
-  --bd:rgba(32,33,36,.12);
-  --bd2:rgba(32,33,36,.26);
-  --fg:#202124;
-  --mut:rgba(32,33,36,.66);
-  --mut2:rgba(32,33,36,.46);
+  --bg:#EEF2F0;
+  --surf:#F8FAF9;
+  --surf2:#E9EEEB;
+  --surf3:#E2E8E4;
+  --bd:rgba(15,19,18,.12);
+  --bd2:rgba(15,19,18,.26);
+  --fg:#0F1312;
+  --mut:rgba(15,19,18,.66);
+  --mut2:rgba(15,19,18,.46);
 
   /* acento da marca */
-  --marca:#F07848;
-  --marca-forte:#E2643A;
-  --marca-fg:#202124;
-  --marca-bg:rgba(240,120,72,.12);
-  --marca-bd:rgba(240,120,72,.40);
+  --marca:#39E15A;
+  --marca-forte:#1FA83F;
+  --marca-fg:#0F1312;
+  --marca-bg:rgba(57,225,90,.12);
+  --marca-bd:rgba(57,225,90,.40);
   /* tinta: botao primario e item ativo invertem grafite/papel */
-  --tinta:#202124;
-  --tinta-fg:#F4F1EA;
+  --tinta:#0F1312;
+  --tinta-fg:#EEF2F0;
 
   /* estado "ok/online" */
   --ok:#3F7D4E;
@@ -831,40 +831,40 @@ PAGINA = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
   --dang-bg:rgba(184,58,46,.09);
   --dang-bd:rgba(184,58,46,.30);
 
-  --roxo:#202124;
-  --roxo-forte:#3A3B3F;
+  --roxo:#0F1312;
+  --roxo-forte:#2A322E;
 
   --warn:#A87B12;
   --warn-bg:rgba(168,123,18,.10);
   --warn-bd:rgba(168,123,18,.32);
 
   --sombra:none;
-  --sombra-md:0 2px 10px rgba(32,33,36,.10);
+  --sombra-md:0 2px 10px rgba(15,19,18,.10);
   --r:3px; --r-sm:2px;
   --cab-h:64px; --lat-w:224px; --lat-w-min:64px;
-  --f-display:"Instrument Serif",Georgia,serif;
+  --f-display:"Montserrat",Arial,sans-serif;
   --f-mono:"JetBrains Mono","Courier New",monospace;
 }
 /* escolha explicita do usuario vence o sistema, nos dois sentidos */
 :root[data-tema="dark"]{
   color-scheme:dark;
-  --bg:#202124;
-  --surf:#26272A;
-  --surf2:#2B2C30;
-  --surf3:#323337;
-  --bd:rgba(244,241,234,.12);
-  --bd2:rgba(244,241,234,.26);
-  --fg:#F4F1EA;
-  --mut:rgba(244,241,234,.66);
-  --mut2:rgba(244,241,234,.44);
+  --bg:#0F1312;
+  --surf:#161B19;
+  --surf2:#1D2321;
+  --surf3:#252C29;
+  --bd:rgba(242,244,243,.12);
+  --bd2:rgba(242,244,243,.26);
+  --fg:#EEF2F0;
+  --mut:rgba(242,244,243,.66);
+  --mut2:rgba(242,244,243,.44);
 
-  --marca:#F07848;
-  --marca-forte:#F48B61;
-  --marca-fg:#202124;
-  --marca-bg:rgba(240,120,72,.16);
-  --marca-bd:rgba(240,120,72,.42);
-  --tinta:#F4F1EA;
-  --tinta-fg:#202124;
+  --marca:#39E15A;
+  --marca-forte:#5BEA77;
+  --marca-fg:#0F1312;
+  --marca-bg:rgba(57,225,90,.16);
+  --marca-bd:rgba(57,225,90,.42);
+  --tinta:#EEF2F0;
+  --tinta-fg:#0F1312;
 
   --ok:#7DBE8C;
   --ok-bg:rgba(125,190,140,.14);
@@ -875,7 +875,7 @@ PAGINA = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
   --dang-bg:rgba(240,120,108,.14);
   --dang-bd:rgba(240,120,108,.38);
 
-  --roxo:#F4F1EA;
+  --roxo:#EEF2F0;
   --roxo-forte:#FFFFFF;
 
   --warn:#E0B44A;
@@ -888,16 +888,16 @@ PAGINA = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 @media(prefers-color-scheme:dark){
   :root:not([data-tema="light"]){
     color-scheme:dark;
-    --bg:#202124; --surf:#26272A; --surf2:#2B2C30; --surf3:#323337;
-    --bd:rgba(244,241,234,.12); --bd2:rgba(244,241,234,.26);
-    --fg:#F4F1EA; --mut:rgba(244,241,234,.66); --mut2:rgba(244,241,234,.44);
-    --marca:#F07848; --marca-forte:#F48B61; --marca-fg:#202124;
-    --marca-bg:rgba(240,120,72,.16); --marca-bd:rgba(240,120,72,.42);
-    --tinta:#F4F1EA; --tinta-fg:#202124;
+    --bg:#0F1312; --surf:#161B19; --surf2:#1D2321; --surf3:#252C29;
+    --bd:rgba(242,244,243,.12); --bd2:rgba(242,244,243,.26);
+    --fg:#EEF2F0; --mut:rgba(242,244,243,.66); --mut2:rgba(242,244,243,.44);
+    --marca:#39E15A; --marca-forte:#5BEA77; --marca-fg:#0F1312;
+    --marca-bg:rgba(57,225,90,.16); --marca-bd:rgba(57,225,90,.42);
+    --tinta:#EEF2F0; --tinta-fg:#0F1312;
     --ok:#7DBE8C; --ok-bg:rgba(125,190,140,.14); --ok-bd:rgba(125,190,140,.36);
     --dang:#F0786C; --dang-forte:#F48E84;
     --dang-bg:rgba(240,120,108,.14); --dang-bd:rgba(240,120,108,.38);
-    --roxo:#F4F1EA; --roxo-forte:#FFFFFF;
+    --roxo:#EEF2F0; --roxo-forte:#FFFFFF;
     --warn:#E0B44A; --warn-bg:rgba(224,180,74,.14); --warn-bd:rgba(224,180,74,.36);
     --sombra:none; --sombra-md:0 2px 10px rgba(0,0,0,.40);
   }
@@ -906,7 +906,7 @@ PAGINA = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 body{margin:0;background:var(--bg);color:var(--fg);
   font:13px/1.55 var(--f-mono);-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;letter-spacing:-.01em}
-::selection{background:var(--marca);color:#202124}
+::selection{background:var(--marca);color:#0F1312}
 :focus-visible{outline:2px solid var(--marca);outline-offset:2px}
 .sub{color:var(--mut);font-size:12.5px}
 .mono{font-family:var(--f-mono);font-size:12.5px}
@@ -923,7 +923,8 @@ h1,h2,h3{margin:0;letter-spacing:-.01em}
   display:flex;align-items:center;justify-content:center}
 .cab .logo svg{width:34px;height:34px;display:block}
 .cab .nomes{min-width:0}
-.cab .nome-sis{font:400 22px/1 var(--f-display);letter-spacing:-.005em;color:var(--fg)}
+.cab .nome-sis{font:800 italic 21px/1 var(--f-display);letter-spacing:.01em;color:var(--fg)}
+.cab .nome-sis b{color:var(--marca);font-weight:800}
 .cab .sub-sis{font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);line-height:1.3;margin-top:3px}
 .cab .dir{margin-left:auto;display:flex;align-items:center;gap:9px}
 .usuario{display:flex;align-items:center;gap:9px;padding-right:5px}
@@ -979,7 +980,7 @@ h1,h2,h3{margin:0;letter-spacing:-.01em}
 .item:hover{background:var(--surf3);color:var(--fg)}
 .item.ativo{background:var(--tinta);color:var(--tinta-fg);font-weight:500}
 .item.ativo:hover{background:var(--tinta)}
-/* bloco laranja do simbolo PPCF marcando o item ativo */
+/* barra verde da marca marcando o item ativo */
 .item.ativo::before{content:"";position:absolute;left:0;top:50%;width:4px;height:14px;
   transform:translateY(-50%);background:var(--marca)}
 .item svg{width:17px;height:17px;flex:none}
@@ -1011,7 +1012,7 @@ h1,h2,h3{margin:0;letter-spacing:-.01em}
 .card-h{padding:16px 20px;border-bottom:1px solid var(--bd);
   display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
 .card-h>div:first-child{flex:1 1 420px;min-width:0}
-.card-h .tit{font:400 23px/1.1 var(--f-display);letter-spacing:-.005em}
+.card-h .tit{font:700 23px/1.1 var(--f-display);letter-spacing:-.005em}
 .card-h .desc{font-size:12.5px;color:var(--mut);margin-top:3px;max-width:96ch}
 .card-h .desc b{color:var(--fg);font-weight:600}
 .card-h .acoes{margin-left:auto;display:flex;gap:8px;align-items:center}
@@ -1161,7 +1162,7 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
   margin-bottom:20px;border-left:3px solid var(--marca);box-shadow:var(--sombra)}
 .faixa.alerta{border-left-color:var(--warn)}
 .faixa .txt{flex:1 1 320px}
-.faixa .tit{font:400 20px/1.15 var(--f-display);margin-bottom:3px}
+.faixa .tit{font:700 20px/1.15 var(--f-display);margin-bottom:3px}
 
 /* ==========================================================================
    MODULO: Modal
@@ -1172,7 +1173,7 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
 .modal[hidden]{display:none}
 .modal-c{background:var(--surf);border:1px solid var(--bd2);border-radius:var(--r);
   padding:24px;max-width:470px;width:100%;box-shadow:var(--sombra-md),0 18px 50px rgba(0,0,0,.22)}
-.modal-c h3{margin:0 0 8px;font:400 25px/1.1 var(--f-display)}
+.modal-c h3{margin:0 0 8px;font:700 25px/1.1 var(--f-display)}
 .modal-c p{margin:0 0 18px;color:var(--mut);font-size:13px}
 .modal-c p b{color:var(--fg)}
 .modal-c .linha{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
@@ -1211,11 +1212,11 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
 <header class="cab">
   <div class="marca">
     <div class="logo">
-      <svg viewBox="0 0 400 400" aria-hidden="true"><path d="M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252" fill="none" stroke="currentColor" stroke-width="28"/><rect x="346" y="120" width="28" height="28" fill="var(--marca)"/><g fill="none" stroke="currentColor" stroke-width="28"><path d="M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200"/><path d="M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200"/></g><polygon points="186,100 214,100 214,304 200,318 186,304" fill="currentColor"/><rect x="214" y="248" width="54" height="28" fill="var(--marca)"/></svg>
+      <svg viewBox="0 0 400 400" aria-hidden="true"><rect x="40" y="62" width="320" height="220" rx="30" fill="none" stroke="currentColor" stroke-width="26"/><path d="M200 282V330M128 340H272" stroke="currentColor" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M141.3 159.5A60 60 0 0 1 255.6 149.5" fill="none" stroke="#39E15A" stroke-width="22" stroke-linecap="round"/><polygon points="277.9,140.5 266.9,177.3 233.4,158.5" fill="#39E15A"/><path d="M258.7 184.5A60 60 0 0 1 144.4 194.5" fill="none" stroke="#39E15A" stroke-width="22" stroke-linecap="round"/><polygon points="122.1,203.5 133.1,166.7 166.6,185.5" fill="#39E15A"/></svg>
     </div>
     <div class="nomes">
-      <div class="nome-sis">PPCF Shisha</div>
-      <div class="sub-sis">Painel Shisha &middot; controle de acesso remoto</div>
+      <div class="nome-sis">DELEX<b>ONE</b></div>
+      <div class="sub-sis">Conectando voc&ecirc; ao que importa</div>
     </div>
   </div>
   <div class="dir">
@@ -1290,8 +1291,8 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
         stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px">
         <path d="M10 3.5L5.5 8l4.5 4.5"/></svg> Voltar
     </button>
-    <div class="cam">PPCF Shisha <span class="sep">&rsaquo;</span>
-      <b>Painel Shisha</b> <span class="sep">&rsaquo;</span>
+    <div class="cam">DelexOne <span class="sep">&rsaquo;</span>
+      <b>Painel DelexOne</b> <span class="sep">&rsaquo;</span>
       <span id="trilhaSec">Maquinas</span></div>
   </nav>
 
@@ -1367,7 +1368,7 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
     <div class="card-h">
       <div><div class="tit">Tokens de ativacao</div>
         <div class="desc">A pessoa abre <b><span id="urlAtivar"></span></b> na maquina,
-          cola o codigo e informa o <b>ID</b> que aparece na tela inicial do Shisha.
+          cola o codigo e informa o <b>ID</b> que aparece na tela inicial do DelexOne.
           Use <b>Copiar convite</b> para mandar as instrucoes prontas.
           Cada codigo vale para uma maquina e some depois de usado.</div></div>
       <div class="acoes"><span class="cnt" id="contaTk"></span>
@@ -1982,10 +1983,10 @@ async function copiar(txt){
   }catch(e){ return false; }
 }
 function textoConvite(codigo){
-  return 'Para liberar o Shisha nesta maquina:'
+  return 'Para liberar o DelexOne nesta maquina:'
     + '\\n\\n1) Abra no navegador: ' + location.origin + BASE + '/ativar'
     + '\\n2) Codigo de ativacao: ' + codigo
-    + '\\n3) Informe o ID que aparece na tela inicial do Shisha'
+    + '\\n3) Informe o ID que aparece na tela inicial do DelexOne'
     + '\\n   (numero de 9 digitos, embaixo de "ID")';
 }
 async function copiarConvite(codigo, botao){
@@ -2057,7 +2058,7 @@ async function alternar(id, dir, bloquear){
   buscar();
 }
 function licenciar(id, host){
-  modalPrazo('Liberar acesso', 'Por quanto tempo <b>'+esc(host||id)+'</b> pode usar o Shisha?',
+  modalPrazo('Liberar acesso', 'Por quanto tempo <b>'+esc(host||id)+'</b> pode usar o DelexOne?',
     false, async dias => {
       fecharModal();
       const j = await chamar('licenca', {id:id, dias:dias});
@@ -2078,7 +2079,7 @@ function novoToken(){
       if(!j){ fecharModal(); return; }
       abrirModal('<h3>Codigo gerado</h3>'
         + '<p>Vale '+j.dias+' dia(s) de uso. A pessoa abre <b>'+esc(location.origin+BASE)
-        + '/ativar</b> na maquina, cola o codigo e informa o ID que aparece na tela do Shisha.</p>'
+        + '/ativar</b> na maquina, cola o codigo e informa o ID que aparece na tela do DelexOne.</p>'
         + '<div class="codigo">'+esc(j.token)+'</div>'
         + '<div class="fim">'
         + '<button class="bt" data-acao="token-convite" data-token="'+esc(j.token)
@@ -2240,23 +2241,23 @@ buscar(); setInterval(buscar, 5000);
 
 ATIVAR = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ativar Shisha</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='60' fill='%23202124'/%3E%3Cpath d='M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252' fill='none' stroke='%23F4F1EA' stroke-width='28'/%3E%3Crect x='346' y='120' width='28' height='28' fill='%23F07848'/%3E%3Cg fill='none' stroke='%23F4F1EA' stroke-width='28'%3E%3Cpath d='M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200'/%3E%3Cpath d='M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200'/%3E%3C/g%3E%3Cpolygon points='186,100 214,100 214,304 200,318 186,304' fill='%23F4F1EA'/%3E%3Crect x='214' y='248' width='54' height='28' fill='%23F07848'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#202124">
+<title>Ativar DelexOne</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' rx='88' fill='%230F1312'/%3E%3Cg transform='translate(60 64) scale(.7)'%3E%3Crect x='40' y='62' width='320' height='220' rx='30' fill='none' stroke='%23F2F4F3' stroke-width='26'/%3E%3Cpath d='M200 282V330M128 340H272' stroke='%23F2F4F3' stroke-width='26' stroke-linecap='round' fill='none'/%3E%3Cpath d='M141.3 159.5A60 60 0 0 1 255.6 149.5' fill='none' stroke='%2339E15A' stroke-width='22' stroke-linecap='round'/%3E%3Cpolygon points='277.9,140.5 266.9,177.3 233.4,158.5' fill='%2339E15A'/%3E%3Cpath d='M258.7 184.5A60 60 0 0 1 144.4 194.5' fill='none' stroke='%2339E15A' stroke-width='22' stroke-linecap='round'/%3E%3Cpolygon points='122.1,203.5 133.1,166.7 166.6,185.5' fill='%2339E15A'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0F1312">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#F4F1EA;--card:#FBF9F4;--fg:#202124;--mut:rgba(32,33,36,.66);
---bd:rgba(32,33,36,.16);--bd2:rgba(32,33,36,.4);--ac:#F07848;--ok:#3F7D4E;--dang:#B83A2E;--dang-bg:rgba(184,58,46,.08)}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#202124;--card:#26272A;--fg:#F4F1EA;
---mut:rgba(244,241,234,.66);--bd:rgba(244,241,234,.14);--bd2:rgba(244,241,234,.38);--ok:#7DBE8C;--dang:#F0786C;--dang-bg:rgba(240,120,108,.12)}}
+:root{color-scheme:light;--bg:#EEF2F0;--card:#F8FAF9;--fg:#0F1312;--mut:rgba(15,19,18,.66);
+--bd:rgba(15,19,18,.16);--bd2:rgba(15,19,18,.4);--ac:#39E15A;--ok:#3F7D4E;--dang:#B83A2E;--dang-bg:rgba(184,58,46,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0F1312;--card:#161B19;--fg:#EEF2F0;
+--mut:rgba(242,244,243,.66);--bd:rgba(242,244,243,.14);--bd2:rgba(242,244,243,.38);--ok:#7DBE8C;--dang:#F0786C;--dang-bg:rgba(240,120,108,.12)}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
 background:var(--bg);color:var(--fg);font:14px/1.6 "JetBrains Mono","Courier New",monospace;-webkit-font-smoothing:antialiased}
 .selo{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:11px;font-weight:500;
 letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .selo svg{width:30px;height:30px;color:var(--fg);flex:none}
-h1{margin:0 0 6px;font:400 34px/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+h1{margin:0 0 6px;font:800 italic 32px/1.1 "Montserrat",Arial,sans-serif;letter-spacing:-.01em}
 h1 em{font-style:italic;color:var(--ac)}
 .cx{width:100%;max-width:460px;border:1px solid var(--bd);border-top:3px solid var(--ac);background:var(--card);padding:30px}
 p.sub{color:var(--mut);font-size:13px;margin:0 0 22px}
@@ -2265,7 +2266,7 @@ input{width:100%;padding:11px 13px;border:1px solid var(--bd2);background:var(--
 input:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:var(--ac)}
 button{margin-top:22px;width:100%;padding:13px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);
 font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.2s}
-button:hover{background:var(--ac);border-color:var(--ac);color:#202124}
+button:hover{background:var(--ac);border-color:var(--ac);color:#0F1312}
 button:disabled{opacity:.6;cursor:default}
 button:disabled:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 .msg{margin-top:18px;padding:12px 14px;font-size:13px;display:none}
@@ -2274,8 +2275,8 @@ button:disabled:hover{background:var(--fg);border-color:var(--fg);color:var(--bg
 .dica{margin-top:20px;font-size:12px;color:var(--mut);border-top:1px solid var(--bd);padding-top:14px}
 </style></head><body>
 <div class="cx">
-  <div class="selo"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M360 148 V76 A36 36 0 0 0 324 40 H76 A36 36 0 0 0 40 76 V324 A36 36 0 0 0 76 360 H324 A36 36 0 0 0 360 324 V252" fill="none" stroke="currentColor" stroke-width="28"/><rect x="346" y="120" width="28" height="28" fill="var(--ac)"/><g fill="none" stroke="currentColor" stroke-width="28"><path d="M200 114 H250 A36 36 0 0 1 286 150 V170 A36 36 0 0 1 250 206 H200"/><path d="M200 114 H150 A36 36 0 0 0 114 150 V170 A36 36 0 0 0 150 206 H200"/></g><polygon points="186,100 214,100 214,304 200,318 186,304" fill="currentColor"/><rect x="214" y="248" width="54" height="28" fill="var(--ac)"/></svg><span>PPCF &middot; Shisha</span></div>
-  <h1>Ativar <em>Shisha</em></h1>
+  <div class="selo"><svg viewBox="0 0 400 400" aria-hidden="true"><rect x="40" y="62" width="320" height="220" rx="30" fill="none" stroke="currentColor" stroke-width="26"/><path d="M200 282V330M128 340H272" stroke="currentColor" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M141.3 159.5A60 60 0 0 1 255.6 149.5" fill="none" stroke="#39E15A" stroke-width="22" stroke-linecap="round"/><polygon points="277.9,140.5 266.9,177.3 233.4,158.5" fill="#39E15A"/><path d="M258.7 184.5A60 60 0 0 1 144.4 194.5" fill="none" stroke="#39E15A" stroke-width="22" stroke-linecap="round"/><polygon points="122.1,203.5 133.1,166.7 166.6,185.5" fill="#39E15A"/></svg><span>DelexOne</span></div>
+  <h1>Ativar <em>DelexOne</em></h1>
   <p class="sub">Informe o codigo que voce recebeu e o ID da maquina.</p>
   <label for="tk">Codigo de ativacao</label>
   <input id="tk" autocomplete="off" spellcheck="false" placeholder="cole o codigo aqui">
@@ -2283,7 +2284,7 @@ button:disabled:hover{background:var(--fg);border-color:var(--fg);color:var(--bg
   <input id="id" autocomplete="off" inputmode="numeric" placeholder="ex.: 244 744 474">
   <button id="bt">Ativar</button>
   <div id="msg" class="msg"></div>
-  <div class="dica">O ID aparece na tela inicial do Shisha, abaixo do nome da maquina.
+  <div class="dica">O ID aparece na tela inicial do DelexOne, abaixo do nome da maquina.
   Espacos podem ser digitados, sao ignorados.</div>
 </div>
 <script>
@@ -2732,7 +2733,7 @@ def main():
     if n:
         print(f"Estrategia global mudou: {n} maquina(s) vao receber no proximo heartbeat.")
     srv = ThreadingHTTPServer((BIND, PORTA), Handler)
-    print(f"Painel Shisha (com controle) em http://{BIND}:{PORTA}/")
+    print(f"Painel DelexOne (com controle) em http://{BIND}:{PORTA}/")
     print("Login do painel: conta Supabase + permissao '" + ABA_PERMISSAO + "' "
           + ("(Supabase configurado)" if SUPABASE_URL and SUPABASE_KEY else "(SEM supabase.json: ninguem entra)"))
     print(f"Banco: {DB}")

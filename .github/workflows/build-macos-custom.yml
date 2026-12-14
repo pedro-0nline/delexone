@@ -1,9 +1,9 @@
-# Build do Shisha para macOS (Intel e Apple Silicon).
+# Build do DelexOne para macOS (Intel e Apple Silicon).
 #
 # Gera .dmg NAO ASSINADO. Sem certificado da Apple, o Gatekeeper bloqueia na
 # primeira abertura: o usuario precisa clicar com o botao direito no app e
 # escolher "Abrir", ou rodar
-#     xattr -dr com.apple.quarantine /Applications/Shisha.app
+#     xattr -dr com.apple.quarantine /Applications/DelexOne.app
 #
 # Disparo manual: Actions -> "build macos custom" -> Run workflow.
 # Nao roda em push para nao gastar runner de macOS a cada commito.
@@ -19,7 +19,7 @@ on:
       - "mac-*"
 
 env:
-  APP_NAME: "Shisha"
+  APP_NAME: "DelexOne"
   VERSION: "1.4.9"
 
   # macOS exige Rust 1.81 (cidre). Nao baixar para 1.75 como no Windows.
@@ -143,7 +143,7 @@ jobs:
           fi
           head -n 100 "${VCPKG_ROOT}/buildtrees/ffmpeg/build-${{ matrix.job.vcpkg-triplet }}-rel-out.log" || true
 
-      - name: Build Shisha
+      - name: Build DelexOne
         run: |
           if [ "${{ matrix.job.target }}" = "aarch64-apple-darwin" ]; then
             MIN_MACOS_VERSION="12.3"

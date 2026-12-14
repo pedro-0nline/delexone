@@ -1,16 +1,19 @@
-# Shisha
+# DelexOne
 
-Shisha (antes chamado TopDesk) é o aplicativo de acesso remoto da **Tectop Tecnologia**, usado para
+*Conectando você ao que importa.*
+
+DelexOne é o aplicativo de acesso remoto da **PPCF**, usado para
 prestar suporte técnico aos seus clientes. É um fork do
 [RustDesk](https://github.com/rustdesk/rustdesk), distribuído sob a mesma
 licença, a [AGPL-3.0](LICENCE).
 
 O que muda em relação ao RustDesk:
 
-- conecta apenas ao servidor da Tectop (`remoto.tectop.com.br`);
-- marca, nome e cores da Tectop;
+- conecta apenas ao servidor próprio, configurado em
+  [libs/hbb_common/src/config.rs](libs/hbb_common/src/config.rs);
+- marca, nome e cores do DelexOne (fundo escuro, branco e verde `#39E15A`);
 - não consulta nem instala atualizações do RustDesk — as atualizações são
-  distribuídas pela própria Tectop;
+  distribuídas pela própria PPCF;
 - sem o driver de impressora remota do RustDesk, que é de código fechado;
 - a sessão autorizada sobrevive à troca de usuário do Windows: por até 3
   minutos, a mesma origem reconecta sem pedir novo aceite
@@ -29,10 +32,9 @@ repositório, pelos workflows em [.github/workflows](.github/workflows):
 ## Privacy policy
 
 See [PRIVACIDADE.md](PRIVACIDADE.md) (in Portuguese, with an English summary).
-Shisha sends device and session data only to servers operated by Tectop
-Tecnologia, for technical support, security and license management.
+DelexOne sends device and session data only to servers operated by PPCF, for technical support, security and license management.
 
 ## Licença
 
 AGPL-3.0. RustDesk © Purslane Tech Pte. Ltd.; modificações deste fork ©
-Tectop Tecnologia.
+PPCF.
