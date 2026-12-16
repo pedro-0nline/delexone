@@ -1,35 +1,37 @@
-# Instalação do servidor DelexOne (Docker + túnel da Cloudflare)
+# Instalação do servidor DelexOne (Docker + nginx, portas abertas)
 
-O servidor tem quatro contêineres:
+O servidor tem cinco contêineres:
 
-| Contêiner | O que faz | Porta interna |
+| Contêiner | O que faz | Porta |
 |---|---|---|
-| `delexone-hbbs` | registra os IDs e inicia as conexões | 21118 (WebSocket) |
-| `delexone-hbbr` | retransmite a imagem, o teclado e os arquivos | 21119 (WebSocket) |
-| `delexone-painel` | painel web + API que os clientes usam | 21114 |
-| `delexone-tunel` | túnel da Cloudflare (cloudflared) | — |
+| `delexone-hbbs` | registra os IDs e inicia as conexões | 21115/tcp, 21116/tcp, 21116/udp |
+| `delexone-hbbr` | retransmite a imagem, o teclado e os arquivos | 21117/tcp |
+| `delexone-painel` | painel web + API que os clientes usam | 21114 (só interna) |
+| `delexone-instalador` | serve os instaladores em `/install/` | 80 (só interna) |
+| `delexone-nginx` | Nginx Proxy Manager: HTTPS do painel e do `/install` | 80, 443, 81 (admin) |
 
-Nenhuma porta é aberta no roteador. O app DelexOne já sai compilado para usar
-`https://delexone.delexinformatica.com` e WebSocket seguro
-(`wss://delexone.delexinformatica.com/ws/id` e `/ws/relay`). Por isso ele
-passa pelo túnel.
+O app DelexOne sai compilado para `delexone.delexinformatica.com`: fala com o
+hbbs/hbbr por TCP/UDP direto e com o painel por
+`https://delexone.delexinformatica.com`.
 
-> **Limitação do túnel:** como tudo passa pela Cloudflare, as sessões nunca
-> são diretas (P2P) entre as máquinas. A imagem vai sempre pelo hbbr, através
-> do túnel. Para suporte técnico isso funciona bem. Se um dia a latência
-> incomodar, dá para pôr o servidor numa VPS com as portas 21115–21117/TCP e
-> 21116/UDP abertas (veja o fim deste guia).
+> **Por que não túnel da Cloudflare:** o hbbs gratuito só aceita o registro
+> de um dispositivo por **UDP 21116**. Quando o registro chega por
+> WebSocket/TCP ele responde `NOT_SUPPORT` e o app fica para sempre em
+> "Conectando à rede do DelexOne...". Registro por WebSocket só existe no
+> RustDesk Server Pro.
 
 ## 1. Pré-requisitos
 
-- Uma máquina Linux com Docker e o plugin `docker compose`.
+- Uma máquina com Docker e o plugin `docker compose` (Linux ou Docker Desktop
+  no Windows).
+- IP público de verdade (não CGNAT) ou uma VPS.
 - O domínio `delexinformatica.com` gerenciado pela Cloudflare.
 
 ## 2. Baixar o projeto
 
 ```bash
-sudo git clone https://github.com/pedro-0nline/delexone /opt/delexone
-cd /opt/delexone/servidor
+git clone https://github.com/pedro-0nline/delexone
+cd delexone/servidor
 ```
 
 ## 3. Chaves do hbbs
@@ -38,34 +40,38 @@ A chave pública já está compilada no app. Copie para `servidor/data/` os dois
 arquivos que foram entregues fora do Git:
 
 ```
-/opt/delexone/servidor/data/id_ed25519       (privada: não compartilhe)
-/opt/delexone/servidor/data/id_ed25519.pub
-```
-
-```bash
-sudo chmod 600 data/id_ed25519
+servidor/data/id_ed25519       (privada: não compartilhe)
+servidor/data/id_ed25519.pub
 ```
 
 Se a pasta `data/` estiver vazia, o hbbs gera um par novo no primeiro start.
 Aí o conteúdo do `id_ed25519.pub` precisa ir para `RS_PUB_KEY`, em
 `libs/hbb_common/src/config.rs`, e o app tem que ser compilado de novo.
 
-## 4. Criar o túnel na Cloudflare
+## 4. Rede
 
-1. Abra **Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared**,
-   com o nome `delexone`.
-2. Em **Docker**, copie só o token, que é o texto depois de `--token`.
-3. Na aba **Public Hostname**, crie três rotas para
-   `delexone.delexinformatica.com`, **nesta ordem**:
+**Roteador:** redirecione para o IP interno do servidor:
 
-   | Subdomínio | Domínio | Path | Service |
-   |---|---|---|---|
-   | delexone | delexinformatica.com | `^/ws/id` | `HTTP` → `hbbs:21118` |
-   | delexone | delexinformatica.com | `^/ws/relay` | `HTTP` → `hbbr:21119` |
-   | delexone | delexinformatica.com | *(vazio)* | `HTTP` → `painel:21114` |
+| Porta | Protocolo | Para |
+|---|---|---|
+| 80, 443 | TCP | nginx (HTTPS e emissão do certificado) |
+| 21115, 21116, 21117 | TCP | hbbs e hbbr |
+| 21116 | **UDP** | hbbs (registro dos dispositivos) |
 
-   A Cloudflare cria o DNS sozinha. Em **SSL/TLS**, o modo pode ficar
-   "Full". Em **Network**, deixe **WebSockets** ligado (já vem ligado).
+Não redirecione a **81**: é a tela de administração do nginx.
+
+**Firewall do Windows** (se o servidor for Windows), como administrador:
+
+```powershell
+New-NetFirewallRule -DisplayName "DelexOne TCP" -Direction Inbound -Protocol TCP -LocalPort 80,443,21115-21117 -Action Allow
+New-NetFirewallRule -DisplayName "DelexOne UDP" -Direction Inbound -Protocol UDP -LocalPort 21116 -Action Allow
+```
+
+**DNS na Cloudflare:** registro `A` `delexone` → IP público do servidor, com
+o proxy **desligado** ("DNS only", nuvem cinza). Com a nuvem laranja a
+Cloudflare engole as portas 21115-21117. Se existir um túnel antigo
+(`delexone-tunel`), apague as rotas dele em Zero Trust → Tunnels antes, senão
+o registro continua apontando para o túnel.
 
 ## 5. Configurar o `.env`
 
@@ -74,7 +80,6 @@ cp .env.example .env
 nano .env
 ```
 
-- `TUNNEL_TOKEN`: o token do passo 4.
 - `PAINEL_TOKEN` e `PAINEL_TOKEN_SYNC`: tokens longos, um diferente do outro.
 - `PAINEL_SUPABASE_URL` e `PAINEL_SUPABASE_KEY`: do seu projeto Supabase
   (chave `anon`).
@@ -87,40 +92,47 @@ No Supabase do DelexOne, abra **SQL Editor**, cole o conteúdo de
 crie os usuários em **Authentication → Users** e libere cada um com o
 `insert` que está no fim do arquivo.
 
-## 7. Subir
+## 7. Instaladores
+
+Coloque o `.exe` e o `.msi` gerados pelo GitHub Actions na pasta `install/`
+da raiz do repositório (fica fora do Git). Eles aparecem em
+`https://delexone.delexinformatica.com/install/`.
+
+## 8. Subir
 
 ```bash
 docker compose up -d
 docker compose ps
-docker compose logs -f cloudflared   # deve mostrar "Registered tunnel connection"
 ```
+
+## 9. Configurar o nginx (Nginx Proxy Manager)
+
+1. Abra `http://IP-DO-SERVIDOR:81` na rede local. No primeiro acesso ele pede
+   para criar o usuário administrador.
+2. **Hosts → Proxy Hosts → Add Proxy Host**:
+   - Domain Names: `delexone.delexinformatica.com`
+   - Scheme `http`, Forward Hostname `painel`, Forward Port `21114`
+   - Marque **Block Common Exploits**.
+3. Aba **Custom locations → Add location**:
+   - Location `/install`, Scheme `http`, Forward Hostname `instalador`,
+     Forward Port `80`.
+4. Aba **SSL**: **Request a new SSL Certificate**, marque **Force SSL** e
+   **HTTP/2 Support**, aceite os termos e salve. A porta 80 precisa estar
+   aberta para o Let's Encrypt validar.
 
 Confira:
 
 - `https://delexone.delexinformatica.com/health` deve responder `{"ok": true}`;
 - `https://delexone.delexinformatica.com/` deve abrir o login do painel;
+- `https://delexone.delexinformatica.com/install/` deve listar os instaladores;
+- de fora da rede, `Test-NetConnection delexone.delexinformatica.com -Port 21116`
+  deve dar `True` com o IP do servidor (não 104.21.x / 172.67.x da Cloudflare);
 - no app DelexOne, o ID aparece e o status fica "Pronto".
 
-## 8. Atualizar
+## 10. Atualizar
 
 ```bash
-cd /opt/delexone && sudo git pull
-cd servidor && docker compose up -d
+git pull
+docker compose up -d
 docker compose restart painel
 ```
-
-## Alternativa sem túnel (VPS com portas abertas)
-
-Para conexões diretas e com menos latência, rode o mesmo compose numa VPS e
-publique as portas do hbbs e do hbbr:
-
-```yaml
-  hbbs:
-    ports: ["21115:21115", "21116:21116", "21116:21116/udp", "21118:21118"]
-  hbbr:
-    ports: ["21117:21117", "21119:21119"]
-```
-
-O painel fica atrás de um proxy HTTPS (Traefik, Caddy ou o próprio túnel).
-No app, tire `allow-websocket` dos padrões em `config.rs`, para ele voltar a
-usar TCP/UDP direto.

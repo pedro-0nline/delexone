@@ -1,0 +1,2 @@
+Coloque aqui o DelexOne-<versao>-x86_64.exe e o .msi gerados pelo GitHub Actions.
+O container delexone-instalador serve esta pasta em https://delexone.delexinformatica.com/install/

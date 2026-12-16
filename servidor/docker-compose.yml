@@ -1,28 +1,29 @@
-# Servidor DelexOne: hbbs (IDs) + hbbr (retransmissao) + painel + tunel Cloudflare.
+# Servidor DelexOne: hbbs (IDs) + hbbr (retransmissao) + painel + nginx.
 #
-# Nenhuma porta e aberta no roteador: o cloudflared sai para a Cloudflare e
-# traz o trafego de volta. O app DelexOne fala com o servidor so por HTTPS e
-# WebSocket seguro (wss://DOMINIO/ws/id e /ws/relay).
+# O app DelexOne fala com o hbbs/hbbr por TCP/UDP direto e com o painel por
+# HTTPS. Portas a redirecionar no roteador para esta maquina:
+#   80/tcp e 443/tcp         nginx (painel, /install e certificado Let's Encrypt)
+#   21115-21117/tcp          hbbs (21115, 21116) e hbbr (21117)
+#   21116/udp                hbbs: e por aqui que os dispositivos se registram
+# A 81 e a tela de administracao do nginx: NAO redirecione no roteador.
 #
-# Rotas a cadastrar no tunel (Public Hostname), nesta ordem:
-#   DOMINIO  path ^/ws/id     -> http://hbbs:21118
-#   DOMINIO  path ^/ws/relay  -> http://hbbr:21119
-#   DOMINIO  (sem path)       -> http://painel:21114
+# O DNS de DOMINIO tem que estar "DNS only" (nuvem cinza) na Cloudflare.
+# Com o proxy ligado a Cloudflare engole as portas 21115-21117.
 #
-# Pasta esperada no servidor (ver INSTALACAO.md):
-#   /opt/delexone/            clone do repositorio
-#   /opt/delexone/servidor/   este arquivo, o .env e data/ (chaves do hbbs)
+# Ver INSTALACAO.md.
 
 services:
   hbbs:
     image: rustdesk/rustdesk-server:1.1.16
     container_name: delexone-hbbs
     restart: unless-stopped
-    # -r: endereco de retransmissao entregue aos clientes. Em modo WebSocket o
-    # cliente o converte para wss://DOMINIO/ws/relay.
     command: hbbs -r ${DOMINIO}:21117
     environment:
       TZ: ${TZ:-America/Sao_Paulo}
+    ports:
+      - "21115:21115"
+      - "21116:21116"
+      - "21116:21116/udp"
     volumes:
       - ./data:/root
     depends_on:
@@ -35,6 +36,8 @@ services:
     command: hbbr
     environment:
       TZ: ${TZ:-America/Sao_Paulo}
+    ports:
+      - "21117:21117"
     volumes:
       - ./data:/root
 
@@ -59,17 +62,36 @@ services:
       retries: 3
       start_period: 10s
 
-  cloudflared:
-    image: cloudflare/cloudflared:latest
-    container_name: delexone-tunel
+  # Arquivos de instalacao do app, servidos em https://DOMINIO/install/
+  # Coloque o .exe e o .msi na pasta install/ da raiz do repositorio (fora do Git).
+  instalador:
+    image: nginx:1.31-alpine
+    container_name: delexone-instalador
     restart: unless-stopped
-    command: tunnel --no-autoupdate run
+    volumes:
+      - ../install:/usr/share/nginx/html/install:ro
+      - ./instalador.conf:/etc/nginx/conf.d/default.conf:ro
+
+  # Nginx Proxy Manager: HTTPS com Let's Encrypt e roteamento para o painel e o
+  # instalador. Configuracao pela tela http://IP-DO-SERVIDOR:81 (INSTALACAO.md).
+  nginx:
+    image: jc21/nginx-proxy-manager:2.17.1
+    container_name: delexone-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "81:81"
     environment:
-      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+      TZ: ${TZ:-America/Sao_Paulo}
+    volumes:
+      - nginx-dados:/data
+      - nginx-certificados:/etc/letsencrypt
     depends_on:
-      - hbbs
-      - hbbr
       - painel
+      - instalador
 
 volumes:
   painel-dados:
+  nginx-dados:
+  nginx-certificados:

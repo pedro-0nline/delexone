@@ -68,8 +68,18 @@ jobs:
           submodules: recursive
 
       - name: Install build runtime
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: "1"
         run: |
-          brew install llvm create-dmg
+          # No Intel o Homebrew ja nao tem bottles: `brew install llvm` compila
+          # xz, zstd, python... do zero e estoura as 6 h do job. O bindgen acha
+          # a libclang do Xcode do runner sozinho, entao no Intel so o create-dmg.
+          if [[ "${{ matrix.job.arch }}" == "x86_64" ]]; then
+              brew install create-dmg
+          else
+              brew install llvm create-dmg
+          fi
           if command -v pkg-config &>/dev/null; then
               echo "pkg-config ja instalado"
           else

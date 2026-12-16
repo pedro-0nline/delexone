@@ -70,3 +70,7 @@ painel/*.db
 painel/supabase.json
 servidor/data/
 servidor/.env
+
+# Instaladores servidos em /install (binarios grandes, ficam fora do Git)
+/install/*
+!/install/LEIA-ME.txt

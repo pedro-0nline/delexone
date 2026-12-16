@@ -89,7 +89,9 @@ lazy_static::lazy_static! {
         ),
         (keys::OPTION_KEY.to_owned(), RS_PUB_KEY.to_owned()),
         (keys::OPTION_API_SERVER.to_owned(), API_SERVER.to_owned()),
-        (keys::OPTION_ALLOW_WEBSOCKET.to_owned(), "Y".to_owned()),
+        // Sem allow-websocket: o hbbs gratuito responde NOT_SUPPORT ao registro
+        // que chega por WebSocket/TCP (so aceita por UDP 21116). O cliente tem
+        // que falar TCP/UDP direto com as portas 21115-21117.
     ]));
     pub static ref OVERWRITE_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref DEFAULT_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
@@ -144,9 +146,9 @@ const CHARS: &[char] = &[
 
 pub const RENDEZVOUS_SERVERS: &[&str] = &["delexone.delexinformatica.com"];
 pub const RS_PUB_KEY: &str = "zca1CRi8dtCcdNWvDWgoo21Otw/ESj0DvfSZEWaaUdA=";
-// O servidor fica atras de um tunel da Cloudflare (sem portas abertas): o
-// cliente fala com o hbbs/hbbr por WebSocket seguro em
-// wss://<dominio>/ws/id e /ws/relay, e com o painel por HTTPS.
+// O cliente fala com o hbbs/hbbr por TCP/UDP direto (21115-21117, portas
+// abertas no roteador) e com o painel por HTTPS, atras do nginx. O DNS desse
+// nome NAO pode ter o proxy da Cloudflare ligado.
 pub const API_SERVER: &str = "https://delexone.delexinformatica.com";
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
