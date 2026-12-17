@@ -1025,6 +1025,7 @@ button{font:inherit}
 .bt{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:var(--r-sm);
   border:1px solid var(--bd2);background:var(--surf);color:var(--fg);cursor:pointer;
   font-size:12.5px;font-weight:500;white-space:nowrap;transition:.12s}
+a.bt{text-decoration:none}
 .bt:hover{background:var(--surf3);border-color:var(--mut2)}
 .bt:disabled{opacity:.4;cursor:default}
 .bt:disabled:hover{background:var(--surf);border-color:var(--bd2)}
@@ -1280,6 +1281,11 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
       stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
     <span class="txt">Historico</span>
   </button>
+  <button class="item" data-acao="ir" data-sec="secInst">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
+    <span class="txt">Instaladores</span><span class="qt" id="navInst"></span>
+  </button>
 </aside>
 
 <main class="cont">
@@ -1431,6 +1437,21 @@ tr.gh.aberto .caret{transform:rotate(90deg)}
       <tbody id="hist"></tbody></table></div>
   </section>
 
+  <section class="card" id="secInst">
+    <div class="card-h">
+      <div><div class="tit">Instaladores</div>
+        <div class="desc">Arquivos da pasta <b>install</b> do servidor, os mesmos da pagina
+          <b><span id="urlInstall"></span></b>. Para publicar uma versao nova, troque os
+          arquivos nessa pasta. Use <b>Copiar link</b> para mandar o download a um cliente.</div></div>
+      <div class="acoes"><span class="cnt" id="contaInst"></span>
+        <button class="bt" data-acao="inst-link" data-url="">Copiar link da pagina</button>
+        <button class="bt" data-acao="inst-recarregar">Atualizar</button></div>
+    </div>
+    <div class="rolo curto"><table>
+      <thead><tr><th>Arquivo</th><th>Plataforma</th><th>Tamanho</th><th>Publicado</th><th></th></tr></thead>
+      <tbody id="inst"><tr><td colspan="5" class="vazio">Carregando...</td></tr></tbody></table></div>
+  </section>
+
 </main>
 
 <div id="modal" class="modal" hidden><div class="modal-c" id="modalC"></div></div>
@@ -1484,7 +1505,7 @@ try{ aplicarLat(localStorage.getItem(LAT_CHAVE)); }catch(e){}
 
 const SECOES = [['secAtivas','Conectados'],['secMaquinas','Maquinas'],
                 ['secTokens','Tokens'],['secOper','Operadores'],
-                ['secHist','Historico']];
+                ['secHist','Historico'],['secInst','Instaladores']];
 function marcarSecao(){
   const limite = 140;
   let ativa = SECOES[0][0];
@@ -1492,6 +1513,9 @@ function marcarSecao(){
     const el = $(id);
     if(el && el.getBoundingClientRect().top <= limite) ativa = id;
   }
+  // no fim da pagina a ultima secao (curta) nunca chega ao topo: marca ela
+  if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
+    ativa = SECOES[SECOES.length-1][0];
   document.querySelectorAll('.item').forEach(b =>
     b.classList.toggle('ativo', b.dataset.sec === ativa));
   const rot = (SECOES.find(s => s[0]===ativa) || SECOES[1])[1];
@@ -1998,6 +2022,56 @@ async function copiarConvite(codigo, botao){
   }
 }
 
+/* =============================================================== instaladores */
+/* A lista vem do container delexone-instalador (/install/lista/, JSON do
+   autoindex do nginx), no mesmo dominio do painel. */
+const URL_INSTALL = location.origin + '/install/';
+function plataforma(n){
+  const x = n.toLowerCase();
+  if(x.endsWith('.exe')) return 'Windows (instalador .exe)';
+  if(x.endsWith('.msi')) return 'Windows (pacote .msi, para GPO)';
+  if(x.endsWith('.apk')) return x.includes('armv7') ? 'Android (aparelhos antigos, armv7)' : 'Android (aarch64)';
+  if(x.endsWith('.dmg') || x.endsWith('.pkg')) return x.includes('aarch64') || x.includes('arm64') ? 'macOS (Apple Silicon)' : 'macOS (Intel)';
+  return 'Outro';
+}
+function tamanho(b){
+  if(b==null) return '--';
+  if(b >= 1048576) return (b/1048576).toFixed(1).replace('.',',') + ' MB';
+  return Math.max(1, Math.round(b/1024)) + ' KB';
+}
+async function carregarInstaladores(){
+  const tb = $('inst');
+  $('urlInstall').textContent = URL_INSTALL;
+  document.querySelector('[data-acao="inst-link"]').dataset.url = URL_INSTALL;
+  try{
+    const r = await fetch('/install/lista/', {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const itens = (await r.json()).filter(i => i.type === 'file' && !i.name.startsWith('.'));
+    itens.sort((a,b) => new Date(b.mtime) - new Date(a.mtime));
+    const inst = itens.filter(i => /[.](exe|msi|apk|dmg|pkg)$/i.test(i.name));
+    $('contaInst').textContent = inst.length + ' arquivo(s)';
+    $('navInst').textContent = inst.length || '';
+    if(!itens.length){
+      tb.innerHTML = '<tr><td colspan="5" class="vazio">Nenhum arquivo na pasta install do servidor.</td></tr>';
+      return;
+    }
+    tb.innerHTML = itens.map(i => {
+      const url = URL_INSTALL + encodeURIComponent(i.name);
+      return '<tr><td><div class="nome mono">' + esc(i.name) + '</div></td>'
+        + '<td>' + esc(plataforma(i.name)) + '</td>'
+        + '<td class="nowrap">' + tamanho(i.size) + '</td>'
+        + '<td class="nowrap">' + hora(i.mtime) + '</td>'
+        + '<td class="nowrap"><a class="bt verde" href="' + esc(url) + '" download>Baixar</a> '
+        + '<button class="bt fantasma" data-acao="inst-link" data-url="' + esc(url) + '">Copiar link</button></td></tr>';
+    }).join('');
+  }catch(e){
+    $('contaInst').textContent = '';
+    tb.innerHTML = '<tr><td colspan="5" class="vazio">Nao consegui ler a lista em /install/lista/ ('
+      + esc(e.message) + '). Confira se o container delexone-instalador esta no ar e se o Nginx'
+      + ' Proxy Manager encaminha /install para ele.</td></tr>';
+  }
+}
+
 /* ===================================================================== modal */
 function fecharModal(){ $('modal').hidden = true; $('modalC').innerHTML=''; }
 function abrirModal(html){ $('modalC').innerHTML = html; $('modal').hidden = false; }
@@ -2138,6 +2212,14 @@ document.addEventListener('click', async ev => {
       { const s = $(d.sec); if(s) s.scrollIntoView({behavior:'smooth', block:'start'}); }
       break;
     case 'perfil': modalSessao(); break;
+    case 'inst-recarregar': carregarInstaladores(); break;
+    case 'inst-link':
+      copiar(d.url || URL_INSTALL).then(ok => {
+        const antes = el.textContent;
+        el.textContent = ok ? 'Copiado' : 'Falhou';
+        setTimeout(() => { el.textContent = antes; }, 1600);
+      });
+      break;
     case 'sino':
       F.autz = (F.autz==='nautz' ? 'todos' : 'nautz'); PAG=1; pintarMaquinas();
       $('secMaquinas').scrollIntoView({behavior:'smooth', block:'start'});
@@ -2236,6 +2318,7 @@ $('selPeriodo').addEventListener('change', ev => { FH.periodo = ev.target.value;
 
 marcarSecao();
 buscar(); setInterval(buscar, 5000);
+carregarInstaladores(); setInterval(carregarInstaladores, 60000);
 </script></body></html>"""
 
 
