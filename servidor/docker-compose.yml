@@ -70,6 +70,7 @@ services:
     restart: unless-stopped
     volumes:
       - ../install:/usr/share/nginx/html/install:ro
+      - ./instalador:/usr/share/nginx/pagina:ro
       - ./instalador.conf:/etc/nginx/conf.d/default.conf:ro
 
   # Nginx Proxy Manager: HTTPS com Let's Encrypt e roteamento para o painel e o
